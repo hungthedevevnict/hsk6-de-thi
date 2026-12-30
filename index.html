@@ -86,8 +86,7 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
 .theme-btn{min-height:38px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px}
 .theme-btn:hover{border-color:var(--or)}
 .dem-ok{color:var(--ok)!important;font-weight:600}
-.badge-live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#e9d6ec;margin-top:6px}
-.badge-live b{color:var(--or)}
+.exam-pane[hidden]{display:none}
 
   </style>
 </head>
@@ -99,7 +98,7 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
       <p>Đề thi mô phỏng <span class="zh">HSK 3.0（六级）全真模拟题集</span> · Đủ Nghe – Đọc – Viết – Nói</p>
     </div>
     <div class="top-actions">
-      <div class="stat" id="stat"><b>0</b>/40 nghe · <b>0</b>/40 đọc</div>
+      <div class="stat" id="stat">Đề 1: <b>0</b>/40 nghe · <b>0</b>/40 đọc</div>
       <button type="button" class="theme-btn" id="themeToggle" aria-label="Đổi giao diện sáng tối">☾ Tối</button>
     </div>
   </div>
@@ -109,10 +108,18 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
 </div></header>
 <main class="band"><div class="in">
 <section id="s-de-thi">
-<div class="row" id="chonde"><button aria-pressed="true">Đề 1</button><button disabled>Đề 2</button><button disabled>Đề 3</button><button disabled>Đề 4</button><button disabled>Đề 5</button></div>
-<div id="de"><div class="bia zh"><h2>中文水平考试HSK 3.0（六级）</h2><div class="so">全真模拟题 1</div><div class="chuy"><h3>注意</h3><p>一、HSK（六级）分四部分：</p><ol><li>1. 听力（40 题，约 30 分钟）</li><li>2. 阅读（40 题，40 分钟）</li><li>3. 写作（2 题，45 分钟）</li><li>4. 口语（5 题，23 分钟）</li></ol><p>二、听力考试开始前，有 5 分钟填写个人信息；听力考试结束后，有 5 分钟填写答题卡。</p><p>三、全部考试约 148 分钟。</p></div></div>
+  <div class="row" id="chonde">
+    <button data-exam-btn="1" aria-pressed="true">Đề 1</button>
+    <button data-exam-btn="2" aria-pressed="false">Đề 2</button>
+    <button disabled>Đề 3</button>
+    <button disabled>Đề 4</button>
+    <button disabled>Đề 5</button>
+  </div>
+  <div id="de">
+    <div class="exam-pane" data-exam="1">
+<div class="bia zh"><h2>中文水平考试HSK 3.0（六级）</h2><div class="so">全真模拟题 1</div><div class="chuy"><h3>注意</h3><p>一、HSK（六级）分四部分：</p><ol><li>1. 听力（40 题，约 30 分钟）</li><li>2. 阅读（40 题，40 分钟）</li><li>3. 写作（2 题，45 分钟）</li><li>4. 口语（5 题，23 分钟）</li></ol><p>二、听力考试开始前，有 5 分钟填写个人信息；听力考试结束后，有 5 分钟填写答题卡。</p><p>三、全部考试约 148 分钟。</p></div></div>
  <div class="muclist"><div class="row zh"><button data-cuon="dm0">听力</button><button data-cuon="dm1">阅读</button><button data-cuon="dm2">写作</button><button data-cuon="dm3">口语</button><button data-cuon="dm4">答案</button></div></div>
- <h2 class="muc zh" id="dm0">一、听力</h2><h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第1—8题：请选出与所听内容一致的一项。</b></p><div class="may" data-aud="0"><audio controls="" preload="metadata" playsinline id="ade0" src="am/de01-nghe1.m4a" aria-label="Phần nghe 1"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="0:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="0:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="0" title="Đổi tốc độ phát">1×</button></div></div><div class="cau dcau" data-m="1"><div class="cq zh"><span>1. </span><button class="sp" data-moc="0:1" aria-label="Nghe câu 1" title="Nghe câu 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>狗因贪心丢了肉</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>河里的肉是真的</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>狗把肉抢到手了</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>河里有两条大狗</span></button></div>
+ <h2 class="muc zh" data-sec="dm0">一、听力</h2><h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第1—8题：请选出与所听内容一致的一项。</b></p><div class="may" data-aud="0"><audio controls="" preload="metadata" playsinline data-ade="0" src="am/de01-nghe1.m4a" aria-label="Phần nghe 1"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="0:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="0:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="0" title="Đổi tốc độ phát">1×</button></div></div><div class="cau dcau" data-m="1"><div class="cq zh"><span>1. </span><button class="sp" data-moc="0:1" aria-label="Nghe câu 1" title="Nghe câu 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>狗因贪心丢了肉</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>河里的肉是真的</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>狗把肉抢到手了</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>河里有两条大狗</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> </p><p class="zh">【Key】谁知一张嘴，原来叼着的肉立刻掉进水里。</p></div></div><div><button class="lk" data-mo="lời thoại">Xem lời thoại</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>狗叼着肉准备过河时，看见水中自己的影子，以为是另一条狗叼着一块更大的肉。它心想：要是把那块也抢来就好了。谁知一张嘴，原来叼着的肉立刻掉进水里，被河水冲走了，而水里的“大肉”不过是自己的影子。</p></div></div></div><div class="cau dcau" data-m="2"><div class="cq zh"><span>2. </span><button class="sp" data-moc="0:2" aria-label="Nghe câu 2" title="Nghe câu 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>每次饮水量不宜过多</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>日常饮水应固定八杯</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>专家建议尽量多喝水</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>口渴应一次大量补水</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div><div class="cau dcau" data-m="3"><div class="cq zh"><span>3. </span><button class="sp" data-moc="0:3" aria-label="Nghe câu 3" title="Nghe câu 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>李清照出生于唐代</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>李清照父亲不识字</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>李清照母亲爱好文学</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>李清照前期作品多写孤独</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div><div class="cau dcau" data-m="4"><div class="cq zh"><span>4. </span><button class="sp" data-moc="0:4" aria-label="Nghe câu 4" title="Nghe câu 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>布鞋的鞋底较滑</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>北京布鞋受欢迎</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>布鞋吸汗效果差</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>布鞋的历史不长</span></button></div>
@@ -121,7 +128,7 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div><div class="cau dcau" data-m="7"><div class="cq zh"><span>7. </span><button class="sp" data-moc="0:7" aria-label="Nghe câu 7" title="Nghe câu 7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>广州遭受了暴雨袭击</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>航空公司不允许退票</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>飞机起飞时间延误了</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>旅客在抱怨航空公司</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> </p><p class="zh">【Key】因广州突降暴雨。</p></div></div><div class="cau dcau" data-m="8"><div class="cq zh"><span>8. </span><button class="sp" data-moc="0:8" aria-label="Nghe câu 8" title="Nghe câu 8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>光照会影响小叶的运动</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>跳舞草可以随音乐跳舞</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>小叶运动与细胞水分无关</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>小叶运动是为了驱赶动物</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> </p><p class="zh">【Key】另外，光照强弱也会影响小叶的运动节奏，这与小叶基部细胞的吸水和失水有关。</p></div></div>
- <h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第9—28题：请选出正确答案。</b></p><div class="may" data-aud="1"><audio controls="" preload="metadata" playsinline id="ade1" src="am/de01-nghe2.m4a" aria-label="Phần nghe 2"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="1:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="1:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="1" title="Đổi tốc độ phát">1×</button></div></div><div class="cau dcau" data-m="9"><div class="cq zh"><span>9. </span><button class="sp" data-moc="1:9" aria-label="Nghe bài của câu 9 đến 11" title="Nghe bài của câu 9 đến 11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>潮水汹涌、地基松软</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>钢材短缺、设备落后</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>工人不足、管理混乱</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>天气多变、交通不便</span></button></div>
+ <h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第9—28题：请选出正确答案。</b></p><div class="may" data-aud="1"><audio controls="" preload="metadata" playsinline data-ade="1" src="am/de01-nghe2.m4a" aria-label="Phần nghe 2"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="1:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="1:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="1" title="Đổi tốc độ phát">1×</button></div></div><div class="cau dcau" data-m="9"><div class="cq zh"><span>9. </span><button class="sp" data-moc="1:9" aria-label="Nghe bài của câu 9 đến 11" title="Nghe bài của câu 9 đến 11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>潮水汹涌、地基松软</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>钢材短缺、设备落后</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>工人不足、管理混乱</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>天气多变、交通不便</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> <span class="zh">钱塘江大桥为什么施工难度大？</span></p><p class="zh">【Key】钱塘江潮水大、泥沙厚，江底地基又松软，施工难度很大。</p></div></div><div class="cau dcau" data-m="10"><div class="cq zh"><span>10. </span><button class="sp" data-moc="1:10" aria-label="Nghe câu hỏi 10" title="Nghe câu hỏi 10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>试验新的爆破技术</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>缓解桥面拥堵问题</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>便于更换桥梁材料</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>防止敌方利用大桥</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b> <span class="zh">茅以升为什么下令炸毁部分钢梁？</span></p><p class="zh">【Key】但不久战事逼近，如果大桥落入敌手，就可能成为对方调运兵力和物资的通道。经过权衡，茅以升下令炸毁部分钢梁。</p></div></div><div class="cau dcau" data-m="11"><div class="cq zh"><span>11. </span><button class="sp" data-moc="1:11" aria-label="Nghe câu hỏi 11" title="Nghe câu hỏi 11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>大桥质量存在缺陷</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>爆破计划存在失误</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>大桥的作用非常关键</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>修复工程一直未完成</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b> <span class="zh">作者提到“大桥只使用了89天”主要想说明什么？</span></p><p class="zh">【Key】这座桥从通车到被炸，只使用了89天，却在两个关键时刻都发挥了作用。</p></div></div><div class="cau dcau" data-m="12"><div class="cq zh"><span>12. </span><button class="sp" data-moc="1:12" aria-label="Nghe bài của câu 12 đến 14" title="Nghe bài của câu 12 đến 14"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>可累计兑换礼品</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>可立刻获得返现</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>可生成环保积分</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>可领取生活补贴</span></button></div>
@@ -142,7 +149,7 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b> <span class="zh">偏光镜片最主要的作用是什么？</span></p><p class="zh">【Key】偏光镜片带有特殊的过滤结构，可以过滤一部分特定方向的反射光，减轻眩光。</p></div></div><div class="cau dcau" data-m="27"><div class="cq zh"><span>27. </span><button class="sp" data-moc="1:27" aria-label="Nghe câu hỏi 27" title="Nghe câu hỏi 27"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>影像发生变形</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>镜片颜色变浅</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>眼睛更怕阳光</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>视野范围变窄</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> <span class="zh">偏光镜片质量不合格可能会造成什么问题？</span></p><p class="zh">【Key】如果镜片的光学质量不合格，还可能使看到的影像发生变形。</p></div></div><div class="cau dcau" data-m="28"><div class="cq zh"><span>28. </span><button class="sp" data-moc="1:28" aria-label="Nghe câu hỏi 28" title="Nghe câu hỏi 28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>偏光镜片的相关知识</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>近视形成的原因</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>太阳光线的危害</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>不同眼镜的选择方法</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> <span class="zh">这段话主要谈的是什么？</span></p><p class="zh">【Explanation】这段话主要介绍了偏光镜片的相关知识，包括：偏光镜片的功能、原理、适用场景以及相关注意事项。This passage mainly introduces the relevant knowledge about polarized lenses, including their functions, principles, applicable scenarios, and related precautions.</p></div></div>
- <h3 class="phan zh">第三部分</h3><p class="lenh zh"><b>第29—40题：请选出正确答案。</b></p><div class="may" data-aud="2"><audio controls="" preload="metadata" playsinline id="ade2" src="am/de01-nghe3.m4a" aria-label="Phần nghe 3"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="2:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="2:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="2" title="Đổi tốc độ phát">1×</button></div></div><div class="cau dcau" data-m="29"><div class="cq zh"><span>29. </span><button class="sp" data-moc="2:29" aria-label="Nghe bài của câu 29 đến 32" title="Nghe bài của câu 29 đến 32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>休闲与养分</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>机会与资源</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>竞争与速度</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>轻松与自由</span></button></div>
+ <h3 class="phan zh">第三部分</h3><p class="lenh zh"><b>第29—40题：请选出正确答案。</b></p><div class="may" data-aud="2"><audio controls="" preload="metadata" playsinline data-ade="2" src="am/de01-nghe3.m4a" aria-label="Phần nghe 3"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="2:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="2:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="2" title="Đổi tốc độ phát">1×</button></div></div><div class="cau dcau" data-m="29"><div class="cq zh"><span>29. </span><button class="sp" data-moc="2:29" aria-label="Nghe bài của câu 29 đến 32" title="Nghe bài của câu 29 đến 32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>休闲与养分</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>机会与资源</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>竞争与速度</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>轻松与自由</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> <span class="zh">成都的包容为男的带来了什么？</span></p><p class="zh">【Key】成都的包容性是它最大的魅力，这种包容带来了休闲，也成为我工作和思考的养分。</p></div></div><div class="cau dcau" data-m="30"><div class="cq zh"><span>30. </span><button class="sp" data-moc="2:30" aria-label="Nghe câu hỏi 30" title="Nghe câu hỏi 30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>北方传统审美</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>西方古典风格</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>三星堆的神秘与超越</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>网络潮流的快速更替</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b> <span class="zh">男的在建筑设计上还受到过什么影响？</span></p><p class="zh">【Key】还有三星堆那种超越性和神秘性，会不知不觉地渗透到骨子里，最后变成作品里的一种历史文化底蕴。</p></div></div><div class="cau dcau" data-m="31"><div class="cq zh"><span>31. </span><button class="sp" data-moc="2:31" aria-label="Nghe câu hỏi 31" title="Nghe câu hỏi 31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>藏在地下的综合体</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>只供办公的写字楼</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>市民参与的公共空间</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>面向游客的展览区域</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b> <span class="zh">男的希望把西村大院设计成什么样的建筑？</span></p><p class="zh">【Key】我在设计时先考虑这片土地和城市的生活方式：成都人爱生活、爱社交，所以我希望它是一个市民能充分参与的公共空间。</p></div></div><div class="cau dcau" data-m="32"><div class="cq zh"><span>32. </span><button class="sp" data-moc="2:32" aria-label="Nghe câu hỏi 32" title="Nghe câu hỏi 32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>只能用于建模渲染</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>应该坚决排斥使用</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>未来将会完全替代设计师</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>能提高效率但难以替代设计</span></button></div>
@@ -155,7 +162,7 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b> <span class="zh">现在很多家长更关心孩子哪方面的进步？</span></p><p class="zh">【Key】而且现在很多家长更关心的往往是孩子在幼儿园学到了哪些知识、技能，如汉语拼音学了多少、加减法学了多少等等。</p></div></div><div class="cau dcau" data-m="39"><div class="cq zh"><span>39. </span><button class="sp" data-moc="2:39" aria-label="Nghe câu hỏi 39" title="Nghe câu hỏi 39"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>以知识训练为重点</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>统一标准严格管教</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>尊重本能顺势培养</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>先学知识再谈兴趣</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b> <span class="zh">应该怎样实行本能教育？</span></p><p class="zh">【Key】男：您的意思是说，在幼儿阶段最重要的是发展孩子的天性、本能？女：是这样的。</p></div></div><div class="cau dcau" data-m="40"><div class="cq zh"><span>40. </span><button class="sp" data-moc="2:40" aria-label="Nghe câu hỏi 40" title="Nghe câu hỏi 40"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>解释学习拼音的重要性</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>介绍园内新的教学设备</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>提醒家长重视本能教育</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>为幼儿园招收更多学生</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b> <span class="zh">女的参加这次访谈最主要的原因是什么？</span></p><p class="zh">【Key】但是现在很多家长还没有认识到尊重本能教育的重要性，现在看来，这是一个很大的问题。</p></div></div>
- <h2 class="muc zh" id="dm1">二、阅读</h2><h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第41—50题：选词填空。</b></p><p class="so1">41—45.</p><div class="dv zh"><p>鲁班是中国古代公认的“工匠祖师”，在建筑、木工领域有着诸多开创性发明。</p><p>有一次，为了帮助村落修建桥梁，鲁班上山伐木，不小心被一片带细齿的草叶划破了手指。他没有慌乱紧张，而是<span class="o" data-o="41">41</span>下仔细观察：叶缘的细齿排列有序，似乎能把阻力分散。他<span class="o" data-o="42">42</span>到，这种结构若用在工具上，也许更省力。回到住处后，他先把想法画成草图，再模仿草叶的形状在铁片边缘敲出一排齿口，并立即进行<span class="o" data-o="43">43</span>。结果，铁片切入木材时比旧工具顺畅得多，伐木效率明显提升。此后他不断调整齿距与角度，使工具更稳定耐用，<span class="o" data-o="44">44</span>让一项日常观察变成改变劳作方式的创造。靠着新工具，他很快完成桥梁修建，村民过河<span class="o" data-o="45">45</span>绕路。人们这才明白，发明并非凭空出现，而常源自对细节的敏感与对方法的反复推敲。</p></div><div class="cau dcau" data-m="41"><div class="cq zh"><span>41. </span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>弯</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>蹲</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>躺</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>钻</span></button></div>
+ <h2 class="muc zh" data-sec="dm1">二、阅读</h2><h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第41—50题：选词填空。</b></p><p class="so1">41—45.</p><div class="dv zh"><p>鲁班是中国古代公认的“工匠祖师”，在建筑、木工领域有着诸多开创性发明。</p><p>有一次，为了帮助村落修建桥梁，鲁班上山伐木，不小心被一片带细齿的草叶划破了手指。他没有慌乱紧张，而是<span class="o" data-o="41">41</span>下仔细观察：叶缘的细齿排列有序，似乎能把阻力分散。他<span class="o" data-o="42">42</span>到，这种结构若用在工具上，也许更省力。回到住处后，他先把想法画成草图，再模仿草叶的形状在铁片边缘敲出一排齿口，并立即进行<span class="o" data-o="43">43</span>。结果，铁片切入木材时比旧工具顺畅得多，伐木效率明显提升。此后他不断调整齿距与角度，使工具更稳定耐用，<span class="o" data-o="44">44</span>让一项日常观察变成改变劳作方式的创造。靠着新工具，他很快完成桥梁修建，村民过河<span class="o" data-o="45">45</span>绕路。人们这才明白，发明并非凭空出现，而常源自对细节的敏感与对方法的反复推敲。</p></div><div class="cau dcau" data-m="41"><div class="cq zh"><span>41. </span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>弯</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>蹲</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>躺</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>钻</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b> </p><p class="zh">【Explanation】这里需要一个能与“观察”自然搭配的动作，表示俯身贴近细节，因此选“B蹲”；“A弯”常说“弯腰”且单用不完整，“C躺”与观察细齿情境不合，“D钻”强调钻入缝隙或钻研，放在此处动作义不贴切。The sentence needs an action that naturally collocates with “观察”(observe) and suggests bending down close to examine details, so “蹲”(squat/crouch) is the best fit. “弯”(bend) is usually used as “弯腰”(bend over) and is incomplete on its own, “躺”(lie down) does not fit the situation of examining serrations, and “钻”(drill into/delve into) implies entering a gap or “studying” in an abstract sense, which does not match the physical action described here.</p></div></div><div class="cau dcau" data-m="42"><div class="cq zh"><span>42. </span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>估计</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>认定</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>意识</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>启发</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b> </p><p class="zh">【Explanation】这里表达的是从观察到的现象中明白其可用价值，因此选“C意识”；“A估计”是推算概率或数量，“B认定”的主观判定色彩偏强，“D启发”作动词时多用“启发了某人”，不能直接接“到”。The sentence describes realizing the practical value hidden in what he observed—so “意识”(realize) fits best. “估计”(estimate) is for calculating probability or quantity, “认定”(conclude/maintain) carries a stronger subjective judgment, and “启发”(inspire), when used as a verb, mostly appears in the pattern “启发了某人”(inspired someone). It does not naturally take “到” to form “启发到” in this structure, so it is not suitable here.</p></div></div><div class="cau dcau" data-m="43"><div class="cq zh"><span>43. </span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>实质</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>实习</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>实现</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>实践</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b> </p><p class="zh">【Explanation】与“进行”最搭配的是“D实践”，表示把想法落到真实操作中检验；“A实质”是名词，指“本质/内容”，不作可“进行”的动作；“B实习”指在单位学习工作，语义场不符；“C实现”强调结果达成，常搭配“目标/愿望”，不与“进行”构成动作搭配。The most natural collocation with “进行” (carry out) is “实践” (put into practice), meaning to test an idea through real, hands-on operation. “实质” is a noun meaning “essence”, not an action that can be “carried out”. “实习” refers to an internship/work placement and does not fit the context. “实现” emphasizes achieving a result (e.g., goals/wishes) and does not form a natural action phrase with “进行”.</p></div></div><div class="cau dcau" data-m="44"><div class="cq zh"><span>44. </span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>往后</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>最终</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>事后</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>总算</span></button></div>
@@ -196,173 +203,244 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b> </p><p class="zh">【Key】古冰川曾在山地间运动，山体崩塌又堵塞了一些河谷。</p></div></div><div class="cau dcau" data-m="79"><div class="cq zh"><span>79. 钙华堤坝对河谷有什么作用？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>把河谷分成串状湖泊</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>让湖水重新流回岩层</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>使冰川停止向下移动</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>将森林村寨彼此隔开</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b> </p><p class="zh">【Key】湖水被钙华堤坝拦住，形成一串串大小不一的湖泊。</p></div></div><div class="cau dcau" data-m="80"><div class="cq zh"><span>80. 上文主要介绍了九寨沟的：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>藏族村寨的迁移历史</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>珍稀动物的保护方法</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>湖泊地貌的形成过程</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>山区交通的建设规划</span></button></div>
  <button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b> </p><p class="zh">【Explanation】本文主要说明冰川、崩塌和钙华沉积如何形成九寨沟的串状湖泊地貌。This article mainly explains how glaciers, collapses, and travertine deposition have formed the chain-like lake landscape of Jiuzhaigou.</p></div></div>
- <h2 class="muc zh" id="dm2">三、写作</h2><h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第81题：应用文写作。</b></p><div class="dv zh"><p>你有一辆闲置的日常通勤自行车，车况良好，现计划转让给有需要的人。请写一则转让启事，重点说明转让原因，并详细介绍车辆品牌、使用时长、核心配置、转让价格及交易方式。字数不少于 150 字。</p></div><textarea class="zh" lang="zh" data-viet="81" rows="6" aria-label="Bài viết câu 81" placeholder="Gõ bài viết ở đây, chữ sẽ hiện trên giấy ô bên dưới"></textarea><p class="k" id="dem81">0/150 chữ</p><div class="ovuong zh" lang="zh" id="giay81" aria-hidden="true"><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><button class="lk" data-mo="bài mẫu">Xem bài mẫu</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p class="giua"><b>转让启事</b></p><p>本人因近期工作调动，新住址离公司很近，改为步行上班，现有一辆闲置的日常通勤自行车诚心转让给有需要的朋友。</p><p>该车为捷安特（Giant）城市通勤款，去年春季购入，实际使用约一年，平时停放在地下车库，保养得当，九成新，骑行顺畅无异响。核心配置包括铝合金轻量化车架、禧玛诺21速变速系统、前后双碟刹，并配有原装挡泥板、后货架及车锁，非常适合日常上班或校园代步。</p><p>原价1680元，现诚意转让价850元（可小刀）。交易方式为周末或工作日晚间线下当面验车、试骑，满意后微信或支付宝付款自提。有意者请联系张先生，电话：138-0000-1234（微信同号）。</p></div></div></div><h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第82题：话题作文。</b></p><div class="dv zh"><p>旅游业在一些地区快速发展，你觉得旅游扩张是会促进还是抑制当地文化的保护与传承？请就这个话题谈谈你的观点，字数不少于300字。</p></div><textarea class="zh" lang="zh" data-viet="82" rows="6" aria-label="Bài viết câu 82" placeholder="Gõ bài viết ở đây, chữ sẽ hiện trên giấy ô bên dưới"></textarea><p class="k" id="dem82">0/300 chữ</p><div class="ovuong zh" lang="zh" id="giay82" aria-hidden="true"><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><button class="lk" data-mo="bài mẫu">Xem bài mẫu</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>近年来，旅游业在许多地区蓬勃发展，带动了当地经济增长，也引发了人们对传统文化命运的担忧。在我看来，旅游扩张本身是一把双刃剑，它既可能促进当地文化的保护与传承，也可能在过度商业化中造成文化失真，关键在于开发方式是否科学合理。</p><p>一方面，合理的旅游开发能够为文化保护提供资金与活力。许多传统手工艺、地方戏曲和古建筑之所以面临失传，往往是因为缺乏经济回报和年轻人的关注。旅游业的发展让这些文化资源转化为可持续的收入来源，不仅使当地居民有能力修缮古迹，也让更多年轻人愿意回乡学习传统技艺，使文化在当代社会“活”起来。</p><p>另一方面，如果一味追求短期利润、盲目迎合游客猎奇心理，旅游扩张就会抑制真正的文化传承。一些古镇千篇一律地售卖义乌小商品，原本庄重的民俗活动被简化成商业表演，当地居民被迫外迁，文化失去了原本的生活土壤，最终只剩下空洞的外壳。</p><p>因此，旅游扩张与文化保护并非对立关系。只有坚持“保护优先、适度开发”的原则，尊重当地居民的主体地位，控制游客容量并深挖文化内涵，旅游业才能真正成为文化传承的助推器。</p></div></div></div>
- <h2 class="muc zh" id="dm3">四、口语</h2><div class="may" data-aud="3"><audio controls="" preload="metadata" playsinline id="ade3" src="am/de01-noi.m4a" aria-label="Phần nói"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="3:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="3:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="3" title="Đổi tốc độ phát">1×</button></div></div>
+ <h2 class="muc zh" data-sec="dm2">三、写作</h2><h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第81题：应用文写作。</b></p><div class="dv zh"><p>你有一辆闲置的日常通勤自行车，车况良好，现计划转让给有需要的人。请写一则转让启事，重点说明转让原因，并详细介绍车辆品牌、使用时长、核心配置、转让价格及交易方式。字数不少于 150 字。</p></div><textarea class="zh" lang="zh" data-viet="81" rows="6" aria-label="Bài viết câu 81" placeholder="Gõ bài viết ở đây, chữ sẽ hiện trên giấy ô bên dưới"></textarea><p class="k" data-dem="81">0/150 chữ</p><div class="ovuong zh" lang="zh" data-giay="81" aria-hidden="true"><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><button class="lk" data-mo="bài mẫu">Xem bài mẫu</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p class="giua"><b>转让启事</b></p><p>本人因近期工作调动，新住址离公司很近，改为步行上班，现有一辆闲置的日常通勤自行车诚心转让给有需要的朋友。</p><p>该车为捷安特（Giant）城市通勤款，去年春季购入，实际使用约一年，平时停放在地下车库，保养得当，九成新，骑行顺畅无异响。核心配置包括铝合金轻量化车架、禧玛诺21速变速系统、前后双碟刹，并配有原装挡泥板、后货架及车锁，非常适合日常上班或校园代步。</p><p>原价1680元，现诚意转让价850元（可小刀）。交易方式为周末或工作日晚间线下当面验车、试骑，满意后微信或支付宝付款自提。有意者请联系张先生，电话：138-0000-1234（微信同号）。</p></div></div></div><h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第82题：话题作文。</b></p><div class="dv zh"><p>旅游业在一些地区快速发展，你觉得旅游扩张是会促进还是抑制当地文化的保护与传承？请就这个话题谈谈你的观点，字数不少于300字。</p></div><textarea class="zh" lang="zh" data-viet="82" rows="6" aria-label="Bài viết câu 82" placeholder="Gõ bài viết ở đây, chữ sẽ hiện trên giấy ô bên dưới"></textarea><p class="k" data-dem="82">0/300 chữ</p><div class="ovuong zh" lang="zh" data-giay="82" aria-hidden="true"><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><button class="lk" data-mo="bài mẫu">Xem bài mẫu</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>近年来，旅游业在许多地区蓬勃发展，带动了当地经济增长，也引发了人们对传统文化命运的担忧。在我看来，旅游扩张本身是一把双刃剑，它既可能促进当地文化的保护与传承，也可能在过度商业化中造成文化失真，关键在于开发方式是否科学合理。</p><p>一方面，合理的旅游开发能够为文化保护提供资金与活力。许多传统手工艺、地方戏曲和古建筑之所以面临失传，往往是因为缺乏经济回报和年轻人的关注。旅游业的发展让这些文化资源转化为可持续的收入来源，不仅使当地居民有能力修缮古迹，也让更多年轻人愿意回乡学习传统技艺，使文化在当代社会“活”起来。</p><p>另一方面，如果一味追求短期利润、盲目迎合游客猎奇心理，旅游扩张就会抑制真正的文化传承。一些古镇千篇一律地售卖义乌小商品，原本庄重的民俗活动被简化成商业表演，当地居民被迫外迁，文化失去了原本的生活土壤，最终只剩下空洞的外壳。</p><p>因此，旅游扩张与文化保护并非对立关系。只有坚持“保护优先、适度开发”的原则，尊重当地居民的主体地位，控制游客容量并深挖文化内涵，旅游业才能真正成为文化传承的助推器。</p></div></div></div>
+ <h2 class="muc zh" data-sec="dm3">四、口语</h2><div class="may" data-aud="3"><audio controls="" preload="metadata" playsinline data-ade="3" src="am/de01-noi.m4a" aria-label="Phần nói"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="3:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="3:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="3" title="Đổi tốc độ phát">1×</button></div></div>
  <h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第 1—2 题：听后复述</b></p><p class="lenh zh">（每题1.5分钟）</p><div class="cau dcau"><div class="cq zh"><span>1.</span><button class="sp" data-moc="3:1" aria-label="Nghe câu 1" title="Nghe câu 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div></div><div class="cau dcau"><div class="cq zh"><span>2.</span><button class="sp" data-moc="3:2" aria-label="Nghe câu 2" title="Nghe câu 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div></div>
  <h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第 3 题：看图说话</b></p><p class="lenh zh">（2分钟）</p><img class="noi3" src="anh/de01-noi.jpg" alt="Bốn bức tranh của câu 3"><div><button class="lk" data-mo="bài mẫu câu 3">Xem bài mẫu câu 3</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>这四幅图讲述了一位上班族女性因长期加班、忽视健康而醒悟的故事。第一幅图中，她坐在堆满文件的办公桌前眉头紧锁，看起来非常疲惫。第二幅图中，她在工作时突然感到胸口不适，身旁的同事连忙关心地扶住她。第三幅图中，她来到医院检查，医生拿着检查报告耐心地向她说明情况，提醒她注意休息和锻炼。第四幅图中，她改变了自己的生活方式，换上运动服开始坚持跑步锻炼，脸上露出了轻松愉快的笑容。这个故事提醒我们：工作固然重要，但身体健康才是根本，一定要劳逸结合。</p></div></div></div>
  <h3 class="phan zh">第三部分</h3><p class="lenh zh"><b>第 4—5 题：回答问题</b></p><div class="cau dcau"><div class="cq zh"><span>4. 你觉得在跨文化团队里工作有什么好处和困难？（2.5分钟）</span></div><div><button class="lk" data-mo="bài mẫu câu 4">Xem bài mẫu câu 4</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>在跨文化团队里工作既有明显的好处，也存在一定的困难。好处在于，不同文化背景的成员思维方式和经验各不相同，讨论问题时往往能碰撞出更多创新的想法，也能帮助团队更好地了解国际市场。此外，个人还能在合作中提升外语能力和跨文化沟通能力。</p><p>至于困难，首先是语言和表达习惯的差异，有时容易造成误解；其次是工作节奏、时间观念以及决策方式的不同，比如有的文化倾向直接表达意见，有的则比较含蓄。要克服这些困难，团队成员需要保持开放包容的心态，多倾听、多确认，并建立清晰透明的沟通规则。</p></div></div></div></div><div class="cau dcau"><div class="cq zh"><span>5. 有人说“读书不如亲身体验来得重要”，你赞成这个观点吗？请说明理由。（2.5分钟）</span></div><div><button class="lk" data-mo="bài mẫu câu 5">Xem bài mẫu câu 5</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>我不完全赞成“读书不如亲身体验来得重要”这个观点。我认为读书和亲身体验同样重要，两者相辅相成，缺一不可。</p><p>亲身体验确实能带来最直接、深刻的感受，帮助我们把抽象的道理转化为实际能力。但是，一个人的时间和精力有限，不可能事事都亲自经历。通过读书，我们可以跨越时空，吸收前人几百年甚至几千年积累下来的智慧与教训，避免走很多弯路。同时，读书积累的知识也能让我们在亲身体验时看得更深、悟得更透。因此，把“读万卷书”和“行万里路”结合起来，才是最好的成长方式。</p></div></div></div></div>
- <h2 class="muc zh" id="dm4">参考答案</h2><div class="bar" id="tongde"><b><span class="zh">听力</span> đúng 0/40, <span class="zh">阅读</span> đúng 0/40</b><div class="row"><button class="go" data-chamde="">Ẩn tất cả đáp án</button><button data-laide="">Xóa bài làm, làm lại</button></div></div><div id="bangdap"><div class="bai dapbang" style="white-space:normal"><p><b class="zh">一、听力 第一部分</b></p><p>1.A 2.A 3.C 4.B 5.A 6.C 7.A 8.A</p><p><b class="zh">第二部分</b></p><p>9.A 10.D 11.C 12.B 13.A 14.D 15.D 16.C 17.D 18.D 19.C 20.B 21.D 22.D 23.B 24.A 25.C 26.B 27.A 28.A</p><p><b class="zh">第三部分</b></p><p>29.A 30.C 31.C 32.D 33.A 34.B 35.C 36.D 37.C 38.B 39.C 40.C</p><p><b class="zh">二、阅读 第一部分</b></p><p>41.B 42.C 43.D 44.B 45.B 46.D 47.D 48.B 49.A 50.C</p><p><b class="zh">第二部分</b></p><p>51.F 52.A 53.B 54.C 55.D 56.B 57.C 58.A 59.D 60.E</p><p><b class="zh">第三部分</b></p><p>61.B 62.C 63.A 64.D 65.A 66.B 67.D 68.C 69.C 70.A 71.D 72.B 73.A 74.D 75.C 76.C 77.B 78.D 79.A 80.C</p></div></div></div>
+ <h2 class="muc zh" data-sec="dm4">参考答案</h2><div class="bar" data-role="tongde"><b><span class="zh">听力</span> đúng 0/40, <span class="zh">阅读</span> đúng 0/40</b><div class="row"><button class="go" data-chamde="">Chấm cả đề</button><button data-laide="">Xóa bài làm, làm lại</button></div></div><div id="bangdap"><div class="bai dapbang" style="white-space:normal"><p><b class="zh">一、听力 第一部分</b></p><p>1.A 2.A 3.C 4.B 5.A 6.C 7.A 8.A</p><p><b class="zh">第二部分</b></p><p>9.A 10.D 11.C 12.B 13.A 14.D 15.D 16.C 17.D 18.D 19.C 20.B 21.D 22.D 23.B 24.A 25.C 26.B 27.A 28.A</p><p><b class="zh">第三部分</b></p><p>29.A 30.C 31.C 32.D 33.A 34.B 35.C 36.D 37.C 38.B 39.C 40.C</p><p><b class="zh">二、阅读 第一部分</b></p><p>41.B 42.C 43.D 44.B 45.B 46.D 47.D 48.B 49.A 50.C</p><p><b class="zh">第二部分</b></p><p>51.F 52.A 53.B 54.C 55.D 56.B 57.C 58.A 59.D 60.E</p><p><b class="zh">第三部分</b></p><p>61.B 62.C 63.A 64.D 65.A 66.B 67.D 68.C 69.C 70.A 71.D 72.B 73.A 74.D 75.C 76.C 77.B 78.D 79.A 80.C</p></div></div>
+    </div>
+    <div class="exam-pane" data-exam="2" hidden>
+<div class="bia zh"><h2>中文水平考试HSK 3.0（六级）</h2><div class="so">全真模拟题 2</div><div class="chuy"><h3>注意</h3><p>一、HSK（六级）分四部分：</p><ol><li>1. 听力（40 题，约 30 分钟）</li><li>2. 阅读（40 题，40 分钟）</li><li>3. 写作（2 题，45 分钟）</li><li>4. 口语（5 题，23 分钟）</li></ol><p>二、听力考试开始前，有 5 分钟填写个人信息；听力考试结束后，有 5 分钟填写答题卡。</p><p>三、全部考试约 148 分钟。</p></div></div>
+<div class="muclist"><div class="row zh"><button data-cuon="dm0">听力</button><button data-cuon="dm1">阅读</button><button data-cuon="dm2">写作</button><button data-cuon="dm3">口语</button><button data-cuon="dm4">答案</button></div></div>
+<h2 class="muc zh" data-sec="dm0">一、听力</h2>
+<h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第1—8题：请选出与所听内容一致的一项。</b></p>
+<div class="may" data-aud="0"><audio controls="" preload="metadata" playsinline data-ade="0" src="am/de02-nghe1.m4a" aria-label="Phần nghe 1 Đề 2"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="0:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="0:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="0" title="Đổi tốc độ phát">1×</button></div></div>
+<div class="cau dcau" data-m="1"><div class="cq zh"><span>1. </span><button class="sp" data-moc="0:1" aria-label="Nghe câu 1" title="Nghe câu 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>葡萄是酸的</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>葡萄还没熟</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>狐狸不喜欢葡萄</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>狐狸够不到葡萄</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="2"><div class="cq zh"><span>2. </span><button class="sp" data-moc="0:2" aria-label="Nghe câu 2" title="Nghe câu 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>狗不理包子价格低廉</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>狗不理包子形状奇特</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>狗不理原本是人的名字</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>狗不理包子起源于明朝</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="3"><div class="cq zh"><span>3. </span><button class="sp" data-moc="0:3" aria-label="Nghe câu 3" title="Nghe câu 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>有时放弃是更好的选择</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>人一定要时刻保持自信</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>坚持到底才有可能成功</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>好的开始是成功的一半</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="4"><div class="cq zh"><span>4. </span><button class="sp" data-moc="0:4" aria-label="Nghe câu 4" title="Nghe câu 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>黄山日照时间相当长</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>黄山大多时候是晴天</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>雨后的云海更加漂亮</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>雪后不适合观赏云海</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="5"><div class="cq zh"><span>5. </span><button class="sp" data-moc="0:5" aria-label="Nghe câu 5" title="Nghe câu 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>寓言的情节一般很复杂</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>寓言的主人公都是动物</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>有些人不爱看寓言故事</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>寓言有深刻的教育意义</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="6"><div class="cq zh"><span>6. </span><button class="sp" data-moc="0:6" aria-label="Nghe câu 6" title="Nghe câu 6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>维修问题导致景区关闭</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>景区道路可以正常通行</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>景区将于下周恢复开放</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>可在网上办理退票手续</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="7"><div class="cq zh"><span>7. </span><button class="sp" data-moc="0:7" aria-label="Nghe câu 7" title="Nghe câu 7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>呼吸暂停只影响入睡速度</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>睡眠时间长是睡得好的表现</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>白天乏力可能与睡眠质量有关</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>延长睡眠就能解决白天困倦的问题</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="8"><div class="cq zh"><span>8. </span><button class="sp" data-moc="0:8" aria-label="Nghe câu 8" title="Nghe câu 8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>闪灯斑马线可以变换颜色</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>闪灯斑马线要在全国推广</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>低头族过马路时不受任何影响</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>低头族身体健康问题日益加剧</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第9—28题：请选出正确答案。</b></p>
+<div class="may" data-aud="1"><audio controls="" preload="metadata" playsinline data-ade="1" src="am/de02-nghe2.m4a" aria-label="Phần nghe 2 Đề 2"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="1:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="1:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="1" title="Đổi tốc độ phát">1×</button></div></div>
+<div class="cau dcau" data-m="9"><div class="cq zh"><span>9. </span><button class="sp" data-moc="1:9" aria-label="Nghe bài của câu 9 đến 11" title="Nghe bài của câu 9 đến 11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>经济状况</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>家庭关系</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>社会背景</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>职位高低</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="10"><div class="cq zh"><span>10. </span><button class="sp" data-moc="1:10" aria-label="Nghe câu hỏi 10" title="Nghe câu hỏi 10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>钱能买到权力</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>钱能为国家做贡献</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>钱让人容易坚守操守</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>有钱人拥有更广的人脉</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="11"><div class="cq zh"><span>11. </span><button class="sp" data-moc="1:11" aria-label="Nghe câu hỏi 11" title="Nghe câu hỏi 11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>宋朝的经济开支</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>人脉的建立方法</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>司马光的识人标准</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>北宋的选官制度</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="12"><div class="cq zh"><span>12. </span><button class="sp" data-moc="1:12" aria-label="Nghe bài của câu 12 đến 14" title="Nghe bài của câu 12 đến 14"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>植被茂密、土壤湿润和微风</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>持续降雨、湿润空气和低风速</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>高温天气、海洋水汽和强对流</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>干燥地表、松散沙尘和较强风力</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="13"><div class="cq zh"><span>13. </span><button class="sp" data-moc="1:13" aria-label="Nghe câu hỏi 13" title="Nghe câu hỏi 13"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>降水充足的农田</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>植被茂密的山地</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>地面潮湿的草原</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>干燥裸露的土地</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="14"><div class="cq zh"><span>14. </span><button class="sp" data-moc="1:14" aria-label="Nghe câu hỏi 14" title="Nghe câu hỏi 14"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>沙尘暴的预测方法</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>沙尘暴的治理措施</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>沙尘暴的危害程度</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>沙尘暴的形成因素</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="15"><div class="cq zh"><span>15. </span><button class="sp" data-moc="1:15" aria-label="Nghe bài của câu 15 đến 17" title="Nghe bài của câu 15 đến 17"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>绿色</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>黑色</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>红色</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>橘色</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="16"><div class="cq zh"><span>16. </span><button class="sp" data-moc="1:16" aria-label="Nghe câu hỏi 16" title="Nghe câu hỏi 16"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>机翼</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>机舱</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>机尾</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>驾驶舱</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="17"><div class="cq zh"><span>17. </span><button class="sp" data-moc="1:17" aria-label="Nghe câu hỏi 17" title="Nghe câu hỏi 17"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>为飞机定位</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>发射无线电波</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>控制飞行速度</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>记录数据和声音</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="18"><div class="cq zh"><span>18. </span><button class="sp" data-moc="1:18" aria-label="Nghe bài của câu 18 đến 21" title="Nghe bài của câu 18 đến 21"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>用途广且适应性强</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>产量高且成熟较快</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>耐储存且价格稳定</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>口感好且管理简单</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="19"><div class="cq zh"><span>19. </span><button class="sp" data-moc="1:19" aria-label="Nghe câu hỏi 19" title="Nghe câu hỏi 19"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>只在胡萝卜中含有</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>在胡萝卜中含量最高</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>颜色和胡萝卜最接近</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>最早从胡萝卜中分离出来</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="20"><div class="cq zh"><span>20. </span><button class="sp" data-moc="1:20" aria-label="Nghe câu hỏi 20" title="Nghe câu hỏi 20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>长时间高温煎炸</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>只喝过滤后的汁</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>烹调时配少量油</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>晒干后直接食用</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="21"><div class="cq zh"><span>21. </span><button class="sp" data-moc="1:21" aria-label="Nghe câu hỏi 21" title="Nghe câu hỏi 21"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>常温保存可保持营养成分</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>低温避光可减慢品质变化</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>长期储存可提高胡萝卜素</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>罐藏加工可增加营养价值</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="22"><div class="cq zh"><span>22. </span><button class="sp" data-moc="1:22" aria-label="Nghe bài của câu 22 đến 25" title="Nghe bài của câu 22 đến 25"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>发生在海洋中的藻华</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>使水面改变颜色的藻华</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>持续时间比较长的藻华</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>产生毒素或造成危害的藻华</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="23"><div class="cq zh"><span>23. </span><button class="sp" data-moc="1:23" aria-label="Nghe câu hỏi 23" title="Nghe câu hỏi 23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>增加水面的光照量</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>减少氮磷进入水体</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>提高水中的含盐量</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>增加水生植物数量</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="24"><div class="cq zh"><span>24. </span><button class="sp" data-moc="1:24" aria-label="Nghe câu hỏi 24" title="Nghe câu hỏi 24"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>藻类吸收大量水分</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>鱼类活动明显增加</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>水体温度下降得过快</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>藻体呼吸和分解耗氧</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="25"><div class="cq zh"><span>25. </span><button class="sp" data-moc="1:25" aria-label="Nghe câu hỏi 25" title="Nghe câu hỏi 25"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>能够消除各种藻华</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>适用于所有自然水域</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>实际效果受多种条件影响</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>主要用于增加水中的氧气</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="26"><div class="cq zh"><span>26. </span><button class="sp" data-moc="1:26" aria-label="Nghe bài của câu 26 đến 28" title="Nghe bài của câu 26 đến 28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>购物更直观更省时</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>价格比实体店便宜</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>主播会送很多礼品</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>售后服务更有保障</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="27"><div class="cq zh"><span>27. </span><button class="sp" data-moc="1:27" aria-label="Nghe câu hỏi 27" title="Nghe câu hỏi 27"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>信息和归属感</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>线下试用机会</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>平台现金补贴</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>主播优惠福利</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="28"><div class="cq zh"><span>28. </span><button class="sp" data-moc="1:28" aria-label="Nghe câu hỏi 28" title="Nghe câu hỏi 28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>延长直播时间</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>增加主播数量</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>加强规范管理</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>提高广告投入</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<h3 class="phan zh">第三部分</h3><p class="lenh zh"><b>第29—40题：请选出正确答案。</b></p>
+<div class="may" data-aud="2"><audio controls="" preload="metadata" playsinline data-ade="2" src="am/de02-nghe3.m4a" aria-label="Phần nghe 3 Đề 2"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="2:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="2:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="2" title="Đổi tốc độ phát">1×</button></div></div>
+<div class="cau dcau" data-m="29"><div class="cq zh"><span>29. </span><button class="sp" data-moc="2:29" aria-label="Nghe bài của câu 29 đến 32" title="Nghe bài của câu 29 đến 32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>基本的工作能力</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>强大的团队管理</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>良好的人际沟通</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>事业的方向控制</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="30"><div class="cq zh"><span>30. </span><button class="sp" data-moc="2:30" aria-label="Nghe câu hỏi 30" title="Nghe câu hỏi 30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>完全不会影响学习</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>基本没有成本压力</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>要借助于系统支持</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>不应依赖政府部门</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="31"><div class="cq zh"><span>31. </span><button class="sp" data-moc="2:31" aria-label="Nghe câu hỏi 31" title="Nghe câu hỏi 31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>注册时无须担保</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>分期缴纳资本金</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>政府有租房补贴</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>减免10%的所得税</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="32"><div class="cq zh"><span>32. </span><button class="sp" data-moc="2:32" aria-label="Nghe câu hỏi 32" title="Nghe câu hỏi 32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>长期发展</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>经济指标</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>社会意义</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>讲座培训</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="33"><div class="cq zh"><span>33. </span><button class="sp" data-moc="2:33" aria-label="Nghe bài của câu 33 đến 36" title="Nghe bài của câu 33 đến 36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>成熟</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>强壮</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>胆大</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>谦虚</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="34"><div class="cq zh"><span>34. </span><button class="sp" data-moc="2:34" aria-label="Nghe câu hỏi 34" title="Nghe câu hỏi 34"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>奔跑</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>吼叫</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>步伐飘浮</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>嚼口香糖</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="35"><div class="cq zh"><span>35. </span><button class="sp" data-moc="2:35" aria-label="Nghe câu hỏi 35" title="Nghe câu hỏi 35"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>唱歌</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>打游戏</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>打篮球</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>画仕女图</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="36"><div class="cq zh"><span>36. </span><button class="sp" data-moc="2:36" aria-label="Nghe câu hỏi 36" title="Nghe câu hỏi 36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>不用上文化课</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>学习一种运动</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>长大当篮球教练</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>继承自己的事业</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="37"><div class="cq zh"><span>37. </span><button class="sp" data-moc="2:37" aria-label="Nghe bài của câu 37 đến 40" title="Nghe bài của câu 37 đến 40"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>出版很多著作</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>收藏大量古玩</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>鉴别众多藏品</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>主持多场拍卖</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="38"><div class="cq zh"><span>38. </span><button class="sp" data-moc="2:38" aria-label="Nghe câu hỏi 38" title="Nghe câu hỏi 38"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>家庭的引导</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>独特的经历</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>背负的责任</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>巨大的利益</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="39"><div class="cq zh"><span>39. </span><button class="sp" data-moc="2:39" aria-label="Nghe câu hỏi 39" title="Nghe câu hỏi 39"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>具备专业知识</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>经过职业培训</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>具有鉴别经验</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>掌握艺术真谛</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="40"><div class="cq zh"><span>40. </span><button class="sp" data-moc="2:40" aria-label="Nghe câu hỏi 40" title="Nghe câu hỏi 40"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>完全赞同</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>全盘否定</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>有利有弊</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>没有提及</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<h2 class="muc zh" data-sec="dm1">二、阅读</h2>
+<h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第41—50题：选词填空。</b></p>
+<p class="so1 zh">41—45.</p><div class="dv zh"><p>享誉海内外的画家齐白石，以花鸟鱼虫题材赢得极高 <span class="o" data-o="41"><small>41</small></span> 。他画中的虾身用淡墨点染出透明感， <span class="o" data-o="42"><small>42</small></span> 只要轻轻一碰，就会立刻游开；小鸡的眼神与姿势也被他描绘得活灵活现。</p><p>齐白石幼年家境 <span class="o" data-o="43"><small>43</small></span> ，八岁便放牛、砍柴；后来做木匠，白天劳作，夜里在昏暗油灯下练画，夏日蚊虫叮咬，冬日双腿冻麻，他都咬牙坚持，直到灯油燃尽。为把物象画得更准确，他格外 <span class="o" data-o="44"><small>44</small></span> 观察：院里的花草、鱼虾、昆虫都是教材。画蚱蜢时，他追着蚱蜢满院跑，只为看清它跳起落下时的腿部细节；有人劝他拴住方便描摹，他却 <span class="o" data-o="45"><small>45</small></span> 了，因为束缚后的动作不自然，画出来也失真。正是这种勤练与细察，使他的画面既简练又耐看，也让不同国家的观众在寻常虫鱼里感受到生机与趣味。</p></div>
+<div class="cau dcau" data-m="41"><div class="cq zh"><span>41.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>表扬</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>利益</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>名誉</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>称号</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="42"><div class="cq zh"><span>42.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>居然</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>好似</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>简直</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>恰好</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="43"><div class="cq zh"><span>43.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>贫寒</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>辛苦</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>艰苦</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>薄弱</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="44"><div class="cq zh"><span>44.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>讲究</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>珍惜</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>注重</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>尊重</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="45"><div class="cq zh"><span>45.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>放弃</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>否决</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>回绝</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>拒绝</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<p class="so1 zh">46—50.</p><div class="dv zh"><p>通感是一种独特的表达方式，它把嗅觉、听觉、视觉等不同感官的体验联系起来，借 <span class="o" data-o="46"><small>46</small></span> 引起感觉转移。比如“微风过处，送来缕缕清香，仿佛远处高楼上渺茫的歌声”，就把“清香”和“歌声”相沟通，更加 <span class="o" data-o="47"><small>47</small></span> 读者。</p><p>通感并非新发明，在古代诗词中早有运用， <span class="o" data-o="48"><small>48</small></span> 在唐宋诗词里更为常见。如苏轼写“小星闹若沸”，用听觉词“闹”描绘视觉的星光，读者仿佛听见夜空的热闹，从而感到繁星闪烁的动感。恰当的通感能够 <span class="o" data-o="49"><small>49</small></span> 作品的感染力，让人从多个角度进入意境；在广告、建筑和影视中也常被借用，如用“丝般柔滑”来形容巧克力、用“凝固的音乐”来形容建筑。不过，若表达过于生硬、 <span class="o" data-o="50"><small>50</small></span> 具体情境，或含义过分模糊，就可能造成理解障碍，甚至引发歧义。因而使用通感时，应追求自然贴切与表意清晰，让联想有依据、让表达有分寸。</p></div>
+<div class="cau dcau" data-m="46"><div class="cq zh"><span>46.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>联想</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>设想</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>幻想</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>感想</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="47"><div class="cq zh"><span>47.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>打扮</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>打击</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>打动</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>打造</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="48"><div class="cq zh"><span>48.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>特意</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>甚至</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>尤其</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>格外</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="49"><div class="cq zh"><span>49.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>深化</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>强化</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>增大</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>扩大</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="50"><div class="cq zh"><span>50.</span></div><div class="lc zh bon"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>忽略</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>无关</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>回避</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>错过</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第51—60题：选句填空。</b></p>
+<p class="so1 zh">51—55.</p><div class="dv zh"><p>心理学家曾做过这样一项实验：参与者被分成三组，第一组和第二组听到令人不舒服的噪声。第一组可以通过按键把声音关掉；第二组面前虽然也有按钮，却无论怎样按都不起作用；第三组不经历这一阶段，直接参加后面的测试。</p><p>随后，所有人都来到一套新的装置前。只要把手柄从一边推到另一边，噪声就会停止。（51） <span class="o dai" data-o="51"><small>51</small></span> ：第一组和第三组很快找到了办法，而第二组中的许多人迟迟没有尝试新的操作，任由噪声继续响。</p><p>他们并不是没有能力完成新任务。前一阶段反复失败以后，（52） <span class="o dai" data-o="52"><small>52</small></span> 。这种判断被带到了新的环境里，于是即使控制已经重新出现，（53） <span class="o dai" data-o="53"><small>53</small></span> 。</p><p>研究者把这种现象称为“习得性无助”。要改变它，最重要的是重新积累真实的控制经验：把任务分成可以完成的小步骤，让人清楚看到自己的行动会带来什么结果，（54） <span class="o dai" data-o="54"><small>54</small></span> 。</p><p>所以，面对接连出现的挫折，与其只要求自己“再坚持一下”，（55） <span class="o dai" data-o="55"><small>55</small></span> 。当行动和结果重新建立联系，尝试的动力也会慢慢回来。</p></div>
+<div class="chung zh"><div><b>A</b><span>不如先找出眼前可以改变的部分</span></div><div><b>B</b><span>他们逐渐形成了“行动没有用”的判断</span></div><div><b>C</b><span>人们仍可能沿用原来的反应方式</span></div><div><b>D</b><span>才能一点点恢复控制感</span></div><div><b>E</b><span>三组人在新任务中的表现呈现明显差异</span></div><div><b>F</b><span>实验结束后，所有人都接受了听力检查</span></div></div>
+<div class="cau dcau" data-m="51"><div class="row chu"><b class="zh">51.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án E.</b></p></div></div>
+<div class="cau dcau" data-m="52"><div class="row chu"><b class="zh">52.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="53"><div class="row chu"><b class="zh">53.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="54"><div class="row chu"><b class="zh">54.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="55"><div class="row chu"><b class="zh">55.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<p class="so1 zh">56—60.</p><div class="dv zh"><img src="anh/de02-56.jpg" class="trai" alt="Ảnh trong sách, bài 56 đến 60"><p>有道是“好汉不提当年勇”，可在现实生活中，（56） <span class="o dai" data-o="56"><small>56</small></span> ，年轻时的工作、住过的老房子、孩子小时候的事情，等等。年轻人有时会觉得这是反复唠叨，可从心理角度看，老人常谈往事并不一定是坏事。回忆能把人生不同阶段重新连接起来，（57） <span class="o dai" data-o="57"><small>57</small></span> 。</p><p>基于这一点，一些养老机构会专门组织老人参加团体回忆活动。主持人拿出老照片、播放旧歌曲，或者展示过去常用的生活用品，让大家围绕童年、工作、家庭等话题讲述经历。一张粮票、一段熟悉的旋律，（58） <span class="o dai" data-o="58"><small>58</small></span> ，原本不太熟悉的人也常常因此找到共同话题。</p><p>这种做法并不只是经验之谈。一项研究把92名养老机构老人随机分成两组，其中一组在两个月内参加了8次回忆活动。研究结束后，与没有参加活动的老人相比，（59） <span class="o dai" data-o="59"><small>59</small></span> ，心理幸福感也有所提高。研究人员认为，回忆活动给老人提供了讲述自己、倾听别人和整理人生经历的机会。</p><p>对家人来说，听老人讲过去，也是一种很容易做到的陪伴。老人讲的也许只是旧房子、老同事或一顿饭，但这些细节背后，常常藏着他对这一生的理解。家人如果愿意坐下来听老人讲讲过去，多问一句“后来怎么样了”，（60） <span class="o dai" data-o="60"><small>60</small></span> 。</p></div>
+<div class="chung zh"><div><b>A</b><span>往往就能带出一连串已经沉睡的记忆</span></div><div><b>B</b><span>也能帮助人重新理解自己的生活经历</span></div><div><b>C</b><span>总有一些老人特别爱说起从前的事情</span></div><div><b>D</b><span>参加活动者的孤独感和抑郁表现有所减轻</span></div><div><b>E</b><span>老人就会逐渐失去对现实生活的兴趣</span></div><div><b>F</b><span>也许就能让一次普通的聊天变得更有温度</span></div></div>
+<div class="cau dcau" data-m="56"><div class="row chu"><b class="zh">56.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="57"><div class="row chu"><b class="zh">57.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="58"><div class="row chu"><b class="zh">58.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="59"><div class="row chu"><b class="zh">59.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="60"><div class="row chu"><b class="zh">60.</b><button data-c="0" aria-pressed="false" class="">A</button><button data-c="1" aria-pressed="false" class="">B</button><button data-c="2" aria-pressed="false" class="">C</button><button data-c="3" aria-pressed="false" class="">D</button><button data-c="4" aria-pressed="false" class="">E</button><button data-c="5" aria-pressed="false" class="">F</button><button class="lk" data-kt="">Xem đáp án</button></div><div class="ans" hidden><p><b>Đáp án F.</b></p></div></div>
+<h3 class="phan zh">第三部分</h3><p class="lenh zh"><b>第61—80题：请选出正确答案。</b></p>
+<p class="so1 zh">61—64.</p><div class="dv zh"><img src="anh/de02-61.jpg" class="phai" alt="Ảnh trong sách, bài 61 đến 64"><p>七年前，一场无人机灯光秀在南京夜空上演，数百架无人机组成文字与图案，吸引了不少人的目光。当时在无人机企业工作的马先生受到启发，与同行研究一年后成立公司，提供无人机研制和表演服务。如今，像他这样的无人机表演团队已遍布各地，相关从业者也有了正式的职业名称——无人机群飞行规划员。</p><p>无人机群飞行规划员的核心工作是设计飞行路线、制订任务并管理现场，让成百上千架设备准确配合。这背后离不开三大关键：一是定位技术要准确，保证各架无人机之间的距离一致；二是地面控制设备要随时监测，掌握每架设备的飞行状态；三是为设备制作动画程序，并根据天气、地形等实际条件进行测试和改进。此前，深圳的万架无人机编队表演，就创下了单台电脑控制最多无人机同时升空的世界纪录。</p><p>除了表演，无人机还广泛应用于日常生活：在物流领域，无人机能快速运送水果蔬菜，相比传统车辆，成本更低、效率更高；在电力行业，无人机可近距离检查线路，及时发现设备异常；在水上巡航工作中，无人机也大大降低了作业成本。</p><p>这些应用的普及，主要是因为适飞条件不断完善。以南京为例，目前已规划了大量适合飞行的空中区域和航线，实现了市内各区全覆盖，为无人机作业提供了便利。低空经济正加速崛起，相关预测显示，未来其市场规模将持续扩大，有望达到万亿元级别。据分析，目前我国无人机相关岗位的人才缺口已达到百万人，从简单操作的驾驶员到负责整体规划的规划员，都是市场急需的人才。</p></div>
+<div class="cau dcau" data-m="61"><div class="cq zh"><span>61. 马先生创办公司的直接原因是：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>已有稳定的客源</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>已掌握核心技术</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>得到了同行支持</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>受到灯光秀启发</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="62"><div class="cq zh"><span>62. 下列哪项是深圳无人机表演的成就？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>参与人数全国第一</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>表演图案最为复杂</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>单台电脑控制无人机数量最多</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>飞行时间打破世界纪录</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="63"><div class="cq zh"><span>63. 无人机的广泛应用得益于：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>飞行设备价格下降</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>飞行条件更加完善</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>表演需求更加旺盛</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>从业培训更加系统</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="64"><div class="cq zh"><span>64. 根据上文，无人机相关行业：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>从业门槛极高</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>进入衰退阶段</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>人才供给充足</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>发展前景广阔</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<p class="so1 zh">65—68.</p><div class="dv zh"><img src="anh/de02-65.jpg" class="trai" alt="Ảnh trong sách, bài 65 đến 68"><p>犹如柏林爱乐乐团拥有爱乐大厅，维也纳爱乐乐团拥有金色大厅一样，上海交响乐团——这个拥有一百多年历史的“远东第一乐团”，也拥有属于自己的音乐厅。这标志着上海交响乐团的发展跃上了新台阶。</p><p>历时6年建成的上海交响乐团音乐厅，地处车流密集的复兴中路，这儿原来是上海跳水池，为了与附近的历史风貌保护区相呼应，上海交响乐团音乐厅以简朴的陶土作为外立面，建筑顶面配上了柔和舒展的曲面，让整个建筑从高处看像一本摊开的乐谱，与音乐厅之名自然贴合。</p><p>与外观的低调不同，上海交响乐团音乐厅的内部设计有许多亮眼的创意。其中一大一小两个音乐厅是当之无愧的主角，承担演出与录音的双重功能。为了拓展功能，上海交响乐团音乐厅内更是巧用空间，辟出了一条长达80米的音乐互动长廊，进行交响乐的普及教育。</p><p>一般来说，建造音乐厅，“看得见的”远远没有“听得见的”重要。上海交响乐团音乐厅的每一个设计都有严格的声学考量。为了克服附近地铁10号线的振动干扰，一大一小两个音乐厅采用了隔振器技术，通过安装底部弹簧隔振器的方法，将它们建成上海首个全悬浮结构的建筑。上海交响乐团音乐厅地处繁华地段，为了阻隔外部噪声，大小音乐厅的外墙都采用了双层墙设计，由两层25厘米厚的墙及中间40厘米的空气层组成，总厚度达90厘米，可以有效隔绝外部声音。</p><p>音乐厅除了演出之外，还兼具了录音棚的功能。前几年，上海交响乐团录制电影《卧虎藏龙》的音乐，苦于没有足够大的录音棚，只能让数十人挤在一个狭小的房间里。这样的历史将一去不复返。功能齐全、声学效果极佳的音乐厅，是演出和录音的理想之所。</p><p>上海交响乐团音乐厅的建成，对乐团自身的建设和发展，对提升观众的音乐欣赏品位，对交响乐的推广和普及，都会产生积极而深远的影响。</p></div>
+<div class="cau dcau" data-m="65"><div class="cq zh"><span>65. 上海交响乐团音乐厅的特色是：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>木结构建筑</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>华丽的雕刻</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>大理石装饰</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>全悬浮结构</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="66"><div class="cq zh"><span>66. 大小两个音乐厅采取什么设计方法阻隔噪声？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>实心墙</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>双层墙</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>隔离板</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>消声器</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="67"><div class="cq zh"><span>67. 关于上海交响乐团音乐厅，下列哪项正确？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>外观造型比较抢眼</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>与上海游泳馆相邻</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>内设音乐互动长廊</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>周围环境比较安静</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="68"><div class="cq zh"><span>68. 下列哪项不是上海交响乐团音乐厅建成的影响？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>带动建筑技术革新</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>推广和普及交响乐</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>促进乐团自身发展</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>提升观众鉴赏能力</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<p class="so1 zh">69—72.</p><div class="dv zh"><img src="anh/de02-69.jpg" class="phai" alt="Ảnh trong sách, bài 69 đến 72"><p>冬季到来以后，有些人在每年相近的时段持续出现情绪低落、精力不足、睡得多、食欲改变以及对原来喜欢的活动失去兴趣等表现；到了春夏，这些症状又明显减轻。这种具有明显季节规律的抑郁，被称为季节性情绪失调。</p><p>人体内部有一套接近二十四小时的生物节律，它会根据每天的明暗变化安排睡眠和清醒。清晨的光线通过眼睛把“白天开始了”的信号传给大脑，使生物钟与当地时间保持一致。冬季天亮较晚、日照时间缩短，一些人的生物钟容易向后推迟，褪黑激素分泌的时间也会随之改变，于是早晨更难清醒，白天容易疲倦。</p><p>那么怎么克服这种症状呢？光照治疗正是利用了光线调节生物钟的作用。冬季型患者通常在早晨坐到专用光源盒前，接受约一万勒克斯的明亮光线照射三十—四十五分钟。光源盒可以放在早餐桌或工作位置附近，治疗时眼睛保持睁开即可，不必一直盯着灯看；合格设备还应过滤可能伤害眼睛和皮肤的紫外线。</p><p>光照的具体时间并非人人相同。习惯早睡早起的人，使用时间往往较早；习惯晚睡晚起的人，有时需要稍晚一些。时间安排不合适，效果可能受到影响，还可能使人入睡时间进一步改变。</p><p>不过，光照治疗也不是越亮越好，设备亮度、距离和使用时长都应符合说明。部分人使用后可能出现眼睛疲劳、头痛或烦躁；患有某些眼病、正在使用增加光敏感性的药物，或有躁狂风险的人，应先咨询专业人员。规范使用一段时间后，清晨的强光信号可以帮助部分患者调整节律，改善冬季症状。</p></div>
+<div class="cau dcau" data-m="69"><div class="cq zh"><span>69. 季节性情绪失调最突出的特点是：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>会随季节反复出现</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>会在清晨突然出现</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>会随年龄逐年加重</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>会在全年保持不变</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<div class="cau dcau" data-m="70"><div class="cq zh"><span>70. 清晨光线对人体有什么作用？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>提高人体清晨的体温</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>使眼睛适应昏暗环境</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>传递生物钟白天信号</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>延长冬季的自然日照</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="71"><div class="cq zh"><span>71. 光照治疗的具体时间为什么因人而异？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>光源颜色深浅不同</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>室外每天温度不同</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>个人眼睛颜色不同</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>个人作息节律不同</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="72"><div class="cq zh"><span>72. 使用光源盒时应注意：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>根据喜好调整照射亮度</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>控制照射的距离和时间</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>选择夜间延长照射时间</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>按照灯光颜色挑选设备</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<p class="so1 zh">73—76.</p><div class="dv zh"><img src="anh/de02-73.jpg" class="trai" alt="Ảnh trong sách, bài 73 đến 76"><p>俗话说，人的行为最难预料。如今，研究人员却能把步行速度、出口宽度、人群密度和相互挤压等因素写进方程，用计算机模拟紧急疏散。模型运行以后，设计者可以估计不同方案下人群离开建筑所需的时间，也能提前发现门口、楼梯或走廊中最容易形成拥堵的位置。</p><p>在密度较低时，行人通常可以主动调整方向，与前面的人保持距离。可当许多人同时向同一出口加速，个人能够选择的空间会迅速变小。人群常在出口前形成一道弧形，后面的人不断向前推，前面的人却被来自不同方向的压力挤住；一旦有人失去平衡，通道会变得更窄，整体通过速度反而下降。研究人员把这种“越想快、整体越慢”的现象称为“欲速则不达效应”。</p><p>怎样减轻这种堵塞呢？一些模型和小规模实验发现，在出口前略偏离中心的位置放置立柱，可能把迎面而来的人流分成两股，减小正对出口的压力。不过，立柱并非放在哪里都有效。它离出口太近会直接挡住通道，离得太远又难以分流；立柱的尺寸、出口宽度和预计人数也会改变结果。因此，疏散设计不能只依靠一次模拟。研究人员会比较出口数量、走廊宽度、指示牌位置和障碍物安排，并在不同人群密度和行走速度下反复测试。模型还要用真实演练、录像或事故资料进行校验。</p><p>总的来说，疏散模型能帮助设计者比较方案，在建筑投入使用前发现潜在瓶颈，让安全设计建立在更多可检验的证据上。</p></div>
+<div class="cau dcau" data-m="73"><div class="cq zh"><span>73. 模型运行后能提前发现什么？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>每个人逃生的想法</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>事故发生的确切日期</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>容易形成拥堵的位置</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>建筑未来的使用年限</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="74"><div class="cq zh"><span>74. 弧形人墙为什么会降低通行速度？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>指示牌突然改变位置</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>前排受到多方向挤压</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>走廊照明同时变昏暗</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>出口宽度会自动增加</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="75"><div class="cq zh"><span>75. 在出口前设置立柱要重点考虑：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>使用颜色最深的材料</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>安装数量最多的立柱</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>放在走廊尽头的位置</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>与出口保持合适距离</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="76"><div class="cq zh"><span>76. 反复进行疏散测试主要为了：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>比较多种设计运行结果</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>记录不同人群心理变化</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>确定所有出口统一宽度</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>选择建筑内部装饰风格</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<p class="so1 zh">77—80.</p><div class="dv zh"><img src="anh/de02-77.jpg" class="phai" alt="Ảnh trong sách, bài 77 đến 80"><p>为了减少对石油的依赖，一些科学家把目光投向了微藻。微藻利用光合作用生长，其中有些种类能在细胞内积累较多油脂。研究人员先在开放池或密闭设备中培养微藻，再把藻细胞从水中收集起来，提取油脂，经过化学转化和精制，便可以得到生物柴油或航空燃料。</p><p>与大豆、油菜等油料作物相比，微藻生长速度快，单位面积的潜在产量也较高。部分藻种可以利用盐水或经过处理的工业废水，在不适合种粮食的土地上培养；培养设备还可以接入工厂排出的二氧化碳，为微藻提供生长所需的碳源。这些特点使它有可能减少与粮食生产争耕地和淡水的压力。</p><p>微藻燃料最耗能的环节常常不是“长藻”，而是“捞藻”。培养液里绝大部分是水，藻细胞却非常细小。要把它们从大量水中分离出来，必须经过浓缩、脱水，有时还要干燥和破壁。这些步骤会消耗不少能源，也直接决定燃料的成本。</p><p>为了提高经济性，有些项目还会同时利用藻体中的蛋白质、色素或其他成分，并循环使用水和营养物质。微藻燃料已经完成过多种中试和示范，但是否真正“绿色”，仍要计算培养、收获、加工和运输的全过程。要进入大规模市场，收获效率、能源消耗和生产成本仍是需要解决的难题。</p></div>
+<div class="cau dcau" data-m="77"><div class="cq zh"><span>77. 微藻细胞中的什么成分可用来制成燃料？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>合成的色素</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>积累的油脂</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>吸收的盐分</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>储存的水分</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án B.</b></p></div></div>
+<div class="cau dcau" data-m="78"><div class="cq zh"><span>78. 微藻可以在哪里培养？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>农田和果园的土壤</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>高山和冰川的表面</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>森林和草原的深处</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>盐水和非耕地环境</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án D.</b></p></div></div>
+<div class="cau dcau" data-m="79"><div class="cq zh"><span>79. 微藻燃料生产中最耗能的环节是什么？</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>观察藻体的颜色变化</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>调整工厂的照明设备</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>收集藻体并进行脱水</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>循环利用水和营养物</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án C.</b></p></div></div>
+<div class="cau dcau" data-m="80"><div class="cq zh"><span>80. 最适合做上文标题的是：</span></div><div class="lc zh cols"><button data-c="0" aria-pressed="false" class=""><b>A</b><span>微藻燃料的潜力与难题</span></button><button data-c="1" aria-pressed="false" class=""><b>B</b><span>微藻细胞的颜色与形状</span></button><button data-c="2" aria-pressed="false" class=""><b>C</b><span>工业废水的处理与排放</span></button><button data-c="3" aria-pressed="false" class=""><b>D</b><span>石油燃料的形成与开采</span></button></div><button class="lk" data-kt="">Xem đáp án</button><div class="ans" hidden><p><b>Đáp án A.</b></p></div></div>
+<h2 class="muc zh" data-sec="dm2">三、写作</h2>
+<h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第81题：应用文写作。</b></p><div class="dv zh"><p>你对中国家常菜感兴趣，想报名本地中式烹饪培训班。请给培训机构写一封咨询邮件，询问课程设置、收费标准、上课时间及报名所需材料。字数不少于150字。</p></div><textarea class="zh" lang="zh" data-viet="81" rows="6" aria-label="Bài viết câu 81" placeholder="Gõ bài viết ở đây, chữ sẽ hiện trên giấy ô bên dưới"></textarea><p class="k" data-dem="81">0/150 chữ</p><div class="ovuong zh" lang="zh" data-giay="81" aria-hidden="true"><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><button class="lk" data-mo="bài mẫu">Xem bài mẫu</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>尊敬的培训机构工作人员：</p><p>您好！</p><p>我是来自马来西亚的在华居民莉莉，现居住于北京市海淀区。我非常喜欢中国美食，想系统学习家常菜制作，因此想咨询贵机构的相关培训课程。</p><p>请问贵机构的家常菜培训班会教授哪些菜品？是否设有适合烹饪新手的基础班？课程总费用是多少？是否已包含食材费和工具使用费？课程结束后会颁发证书吗？上课时间安排在周末还是工作日，每次课程时长多久，一个培训班的总课时是多少？报名需要办理哪些手续？支持线上报名或缴费吗？</p><p>我的中文沟通能力良好，每周六、周日全天都有时间上课。希望能获得详细的课程介绍，以便我尽快报名。</p><p>期待您的回复！</p><p>莉莉 · 2026年8月26日</p></div></div></div>
+<h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第82题：话题作文。</b></p><div class="dv zh"><p>有些人喜欢通过短视频获取新闻；也有人更信任深度报道与长文阅读。如果是你，你会如何选择？请从信息质量、时间成本、判断力等方面谈谈你的观点，字数不少于300字。</p></div><textarea class="zh" lang="zh" data-viet="82" rows="10" aria-label="Bài viết câu 82" placeholder="Gõ bài viết ở đây, chữ sẽ hiện trên giấy ô bên dưới"></textarea><p class="k" data-dem="82">0/300 chữ</p><div class="ovuong zh" lang="zh" data-giay="82" aria-hidden="true"><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hang"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><button class="lk" data-mo="bài mẫu">Xem bài mẫu</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>如果是我，我会把两种方式结合起来，但在形成最终结论时更信任深度报道与长文阅读。短视频适合快速了解大概情况，而判断一件事是否可靠、是否重要，还是需要更完整的信息。</p><p>首先，从信息质量来看，短视频往往追求节奏快、吸引眼球，内容容易被压缩成几个片段。这样虽然直观，但背景、数据来源和不同观点常常不够充分，甚至可能因剪辑而造成信息不完整。深度报道和长文通常会交代事件的来龙去脉，提供更多证据与采访内容，也更容易让读者看到不同角度，因此更有利于理解事实。</p><p>其次，从时间成本来看，短视频看起来省时，但也可能让人不断刷下去，反而花了更多时间，而且看完后留下的印象不一定深刻。长文阅读需要集中注意力，开始时会觉得费时间，但读完一篇结构完整的报道，往往能把关键问题弄明白，减少重复搜索的时间。对我来说，真正节省时间的办法，是减少无目的浏览，把时间用在少量高质量的信息上。</p><p>再次，从判断力来看，短视频容易把情绪放大，让人先被态度带走，再去找理由。长期依赖这种方式，可能会削弱我们的耐心与分析能力。长文阅读要求读者跟着论证和证据走，学会区分事实与观点，也更能训练判断力。当然，长文也可能有倾向性，所以无论采用哪种方式，都需要比较不同来源，避免只听一种声音。</p><p>总的来说，短视频可以用来了解新闻线索，但在需要做出判断时，我更愿意阅读更完整的报道，并结合多方信息进行核实。这样既能保证效率，也能尽量保证判断可靠。</p></div></div></div>
+<h2 class="muc zh" data-sec="dm3">四、口语</h2>
+<div class="may" data-aud="3"><audio controls="" preload="metadata" playsinline data-ade="3" src="am/de02-noi.m4a" aria-label="Phần nói Đề 2"></audio><div class="aud-tools"><button type="button" class="aud-btn" data-seek="3:-5" title="Lùi 5 giây">-5s</button><button type="button" class="aud-btn" data-seek="3:5" title="Tua 5 giây">+5s</button><button type="button" class="aud-btn aud-spd" data-spd="3" title="Đổi tốc độ phát">1×</button></div></div>
+<h3 class="phan zh">第一部分</h3><p class="lenh zh"><b>第 1—2 题：听后复述</b><br>（每题1.5分钟）</p>
+<div class="cau dcau"><div class="cq zh"><span>1. </span><button class="sp" data-moc="3:1" aria-label="Nghe câu 1" title="Nghe câu 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div></div>
+<div class="cau dcau"><div class="cq zh"><span>2. </span><button class="sp" data-moc="3:2" aria-label="Nghe câu 2" title="Nghe câu 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div></div>
+<h3 class="phan zh">第二部分</h3><p class="lenh zh"><b>第 3 题：看图说话</b><br>（2分钟）</p>
+<img class="noi3" src="anh/de02-noi.jpg" alt="Bốn bức tranh của câu 3">
+<div><button class="lk" data-mo="bài mẫu câu 3">Xem bài mẫu câu 3</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>这组图片讲的是一位男子赶飞机途中遇到突发情况：一位老人突然在机场晕倒。他明明时间很紧，却没有选择“装作没看见”，而是停下来参与救助，结果误了航班；但后来航空公司在核实情况后为他办理了改签，事情以一种更有人情味儿的方式结束。</p><p>那天他拖着行李、背着包一路小跑，显然登机时间快到了。就在他经过候机大厅时，旁边一位老人突然倒在地上，脸色很差，周围人一下子都慌了。有的人赶紧打电话求助，有的人蹲下来扶着老人。他也立刻停下脚步，帮忙让老人保持呼吸通畅，提醒大家不要随意搬动老人，同时配合工作人员等待医护人员赶到。</p><p>等老人被送去医院后，他再冲向登机口时，飞机已经起飞了。他坐在窗边捂着额头，既焦虑又懊恼：这趟行程关系到一项重要的工作任务，错过飞机可能会带来严重的损失。但冷静下来他也明白，自己当时的选择并不是“多管闲事”，而是在关键时刻把人的安全放在第一位。后来航空公司为他免费办理了改签。</p><p>从这件事里，我认识到：个人的善意如果总要由个人承担代价，很多人下一次就会犹豫；而当公共服务愿意为这种善意托底时，善举才更容易被延续。也就是说，他帮助了别人，社会也用规则和温度把他托住——这让人愿意在下一次仍然选择停下来。</p></div></div></div>
+<h3 class="phan zh">第三部分</h3><p class="lenh zh"><b>第 4—5 题：回答问题</b></p>
+<div class="dv zh"><p>4. 紧张或焦虑的时候，你一般用哪些办法来缓解情绪？（2.5分钟）</p></div><div><button class="lk" data-mo="bài mẫu câu 4">Xem bài mẫu câu 4</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>我紧张或焦虑的时候，一般会用三种办法来处理：先让身体放松下来，再去处理引起焦虑的事情。因为如果身体一直处在紧绷状态，脑子很难清醒地思考，越想越乱。</p><p>第一种办法是调节身体状态。我最常用的方法是放慢呼吸和走路。比如我会放慢呼吸，吸气四拍、停一拍、呼气六拍，重复几次，同时把注意力放在呼吸上。之后我会出去走十分钟，或者做一些简单的拉伸。这样做的好处是能让心跳慢下来，身体放松一点儿，情绪也会跟着稳定下来。</p><p>第二种办法是把担心的事写下来，然后把事情拆分成小的步骤。我会拿纸写出自己在担心什么，再把它分成两类：哪些是我能做的，哪些是我控制不了的。能做的部分，我会把任务拆成很小的步骤，比如“先列提纲”“先发一封邮件”“先准备三句话”。当我完成了第一步，就会恢复一点儿掌控感，焦虑通常会明显减轻。</p><p>第三种办法是减少外界刺激，给自己一点儿安静的时间。比如我会把手机放远一点儿，关掉不必要的提醒，给自己二三十分钟只做一件事。因为焦虑的时候如果信息太多，很容易更烦、更乱。专注在一件小事上，反而能把注意力拉回来。</p><p>总的来说，我缓解紧张和焦虑的原则是，先让身体恢复平静，再用可执行的小步骤来解决问题，情绪自然会稳定下来。</p></div></div></div>
+<div class="dv zh"><p>5. 有人说“上大学是通往成功职业的最佳途径”，你赞成这个观点吗？请说明理由。（2.5分钟）</p></div><div><button class="lk" data-mo="bài mẫu câu 5">Xem bài mẫu câu 5</button><div class="bai" style="white-space:normal" hidden><div class="dv zh" style="margin:0"><p>我部分赞成这个观点。我认为上大学对很多人很有价值，但把它说成“最佳途径”，有点儿绝对。更准确地说，大学是一条很常见、也很有效的道路，但不是唯一的道路，更不一定适合所有人。</p><p>先说我赞成的部分。第一，大学能提供系统的知识和学习方法。很多职业需要专业基础，比如医学、法律、工程、教育等，没有系统训练很难进入相关行业。第二，在现实招聘中，学历确实是很多岗位的门槛。即使能力不错，如果没有相应学历，可能连面试机会都很难拿到。第三，大学还提供更大的发展空间与更多的资源，比如老师的指导、社团活动、实习机会和校园招聘，这些都能帮助一个人更快地进入职场。</p><p>但我不完全同意它一定是“最佳”。因为不同职业的评价标准不一样。有些行业更看重技能、作品和实践经验，比如设计、编程、市场销售、内容创作等。还有一点是成本问题，上大学需要时间和金钱，如果一个人家庭压力大，或者已经有明确的技能方向，选择职业培训或直接进入行业、边做边学，也可能更高效。更重要的是，职业成功不仅取决于学历，还取决于自律、沟通能力、持续学习、抓住机会的能力和解决问题的能力。</p><p>所以我的结论是，上大学是一条重要的、对很多人很有效果的道路，但不一定是所有人的“最佳途径”。无论是否选择上大学，都要明确目标、持续学习、积累实践经验，这样能更接近真正的职业成功。</p></div></div></div>
+<h2 class="muc zh" data-sec="dm4">参考答案</h2>
+<p data-role="tongde">听力 đã làm 0/40, 阅读 đã làm 0/40</p>
+<div class="row"><button class="go" data-role="chamde">Chấm cả đề</button><button data-role="xoade">Xóa bài làm, làm lại</button></div>
+<div class="ans dapbang" data-role="bangdap" hidden>
+  <p><b class="zh">一、听力 第一部分</b></p><p>1.D 2.C 3.C 4.C 5.D 6.D 7.C 8.A</p>
+  <p><b class="zh">第二部分</b></p><p>9.A 10.C 11.C 12.D 13.D 14.D 15.D 16.C 17.D 18.A 19.D 20.C 21.B 22.D 23.B 24.D 25.C 26.A 27.A 28.C</p>
+  <p><b class="zh">第三部分</b></p><p>29.D 30.C 31.B 32.A 33.A 34.B 35.D 36.B 37.A 38.B 39.D 40.C</p>
+  <p><b class="zh">二、阅读 第一部分</b></p><p>41.C 42.B 43.A 44.C 45.D 46.A 47.C 48.C 49.B 50.A</p>
+  <p><b class="zh">第二部分</b></p><p>51.E 52.B 53.C 54.D 55.A 56.C 57.B 58.A 59.D 60.F</p>
+  <p><b class="zh">第三部分</b></p><p>61.D 62.C 63.B 64.D 65.D 66.B 67.C 68.A 69.A 70.C 71.D 72.B 73.C 74.B 75.D 76.A 77.B 78.D 79.C 80.A</p>
+</div>
+    </div>
+  </div>
 </section>
 </div></main>
 
 <script>
 (() => {
-  const KEY = 'hsk6_de01_v1';
-  const ANS = {
-    1:'A',2:'A',3:'C',4:'B',5:'A',6:'C',7:'A',8:'A',
-    9:'A',10:'D',11:'C',12:'B',13:'A',14:'D',15:'D',16:'C',17:'D',18:'D',
-    19:'C',20:'B',21:'D',22:'D',23:'B',24:'A',25:'C',26:'B',27:'A',28:'A',
-    29:'A',30:'C',31:'C',32:'D',33:'A',34:'B',35:'C',36:'D',37:'C',38:'B',39:'C',40:'C',
-    41:'B',42:'C',43:'D',44:'B',45:'B',46:'D',47:'D',48:'B',49:'A',50:'C',
-    51:'F',52:'A',53:'B',54:'C',55:'D',56:'B',57:'C',58:'A',59:'D',60:'E',
-    61:'B',62:'C',63:'A',64:'D',65:'A',66:'B',67:'D',68:'C',69:'C',70:'A',
-    71:'D',72:'B',73:'A',74:'D',75:'C',76:'C',77:'B',78:'D',79:'A',80:'C'
-  };
   const LETTERS = ['A','B','C','D','E','F'];
-  const MOC = {
-    '0:1':65.5,'0:2':105.2,'0:3':149.0,'0:4':186.2,'0:5':224.8,'0:6':264.0,'0:7':303.2,'0:8':337.0,
-    '1:9':0.0,'1:10':140.3,'1:11':158.8,
-    '1:12':179.0,'1:13':309.6,'1:14':329.0,
-    '1:15':349.3,'1:16':436.3,'1:17':455.8,
-    '1:18':475.6,'1:19':589.0,'1:20':607.0,'1:21':625.6,
-    '1:22':644.8,'1:23':766.6,'1:24':786.0,'1:25':805.6,
-    '1:26':824.6,'1:27':925.8,'1:28':945.8,
-    '2:29':0.0,'2:30':171.8,'2:31':191.6,'2:32':211.6,
-    '2:33':230.8,'2:34':410.8,'2:35':431.0,'2:36':450.6,
-    '2:37':469.0,'2:38':647.0,'2:39':667.3,'2:40':685.3,
-    '3:1':62.6,'3:2':203.8
+  const EXAMS = {
+    1: {
+      key: 'hsk6_de01_v1',
+      ans: {
+        1:'A',2:'A',3:'C',4:'B',5:'A',6:'C',7:'A',8:'A',
+        9:'A',10:'D',11:'C',12:'B',13:'A',14:'D',15:'D',16:'C',17:'D',18:'D',
+        19:'C',20:'B',21:'D',22:'D',23:'B',24:'A',25:'C',26:'B',27:'A',28:'A',
+        29:'A',30:'C',31:'C',32:'D',33:'A',34:'B',35:'C',36:'D',37:'C',38:'B',39:'C',40:'C',
+        41:'B',42:'C',43:'D',44:'B',45:'B',46:'D',47:'D',48:'B',49:'A',50:'C',
+        51:'F',52:'A',53:'B',54:'C',55:'D',56:'B',57:'C',58:'A',59:'D',60:'E',
+        61:'B',62:'C',63:'A',64:'D',65:'A',66:'B',67:'D',68:'C',69:'C',70:'A',
+        71:'D',72:'B',73:'A',74:'D',75:'C',76:'C',77:'B',78:'D',79:'A',80:'C'
+      },
+      moc: {
+        '0:1':65.5,'0:2':105.2,'0:3':149.0,'0:4':186.2,'0:5':224.8,'0:6':264.0,'0:7':303.2,'0:8':337.0,
+        '1:9':0.0,'1:10':140.3,'1:11':158.8,
+        '1:12':179.0,'1:13':309.6,'1:14':329.0,
+        '1:15':349.3,'1:16':436.3,'1:17':455.8,
+        '1:18':475.6,'1:19':589.0,'1:20':607.0,'1:21':625.6,
+        '1:22':644.8,'1:23':766.6,'1:24':786.0,'1:25':805.6,
+        '1:26':824.6,'1:27':925.8,'1:28':945.8,
+        '2:29':0.0,'2:30':171.8,'2:31':191.6,'2:32':211.6,
+        '2:33':230.8,'2:34':410.8,'2:35':431.0,'2:36':450.6,
+        '2:37':469.0,'2:38':647.0,'2:39':667.3,'2:40':685.3,
+        '3:1':62.6,'3:2':203.8
+      }
+    },
+    2: {
+      key: 'hsk6_de02_v1',
+      ans: {
+        1:'D',2:'C',3:'C',4:'C',5:'D',6:'D',7:'C',8:'A',
+        9:'A',10:'C',11:'C',12:'D',13:'D',14:'D',15:'D',16:'C',17:'D',18:'A',
+        19:'D',20:'C',21:'B',22:'D',23:'B',24:'D',25:'C',26:'A',27:'A',28:'C',
+        29:'D',30:'C',31:'B',32:'A',33:'A',34:'B',35:'D',36:'B',37:'A',38:'B',39:'D',40:'C',
+        41:'C',42:'B',43:'A',44:'C',45:'D',46:'A',47:'C',48:'C',49:'B',50:'A',
+        51:'E',52:'B',53:'C',54:'D',55:'A',56:'C',57:'B',58:'A',59:'D',60:'F',
+        61:'D',62:'C',63:'B',64:'D',65:'D',66:'B',67:'C',68:'A',69:'A',70:'C',
+        71:'D',72:'B',73:'C',74:'B',75:'D',76:'A',77:'B',78:'D',79:'C',80:'A'
+      },
+      moc: {
+        '0:1':66.8,'0:2':107.0,'0:3':145.5,'0:4':184.5,'0:5':226.2,'0:6':264.8,'0:7':302.2,'0:8':344.2,
+        '1:9':0.0,'1:10':116.0,'1:11':134.5,
+        '1:12':153.0,'1:13':251.5,'1:14':270.3,
+        '1:15':288.0,'1:16':393.7,'1:17':412.0,
+        '1:18':429.5,'1:19':557.7,'1:20':575.7,'1:21':594.7,
+        '1:22':614.0,'1:23':731.7,'1:24':750.0,'1:25':768.7,
+        '1:26':787.7,'1:27':882.3,'1:28':902.0,
+        '2:29':0.0,'2:30':213.0,'2:31':231.3,'2:32':250.7,
+        '2:33':269.5,'2:34':445.7,'2:35':463.7,'2:36':481.5,
+        '2:37':500.0,'2:38':654.7,'2:39':673.5,'2:40':692.3,
+        '3:1':61.7,'3:2':204.0
+      }
+    }
   };
 
-  let state = { pick: {}, w81: '', w82: '' };
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && typeof saved === 'object') state = { pick: saved.pick || {}, w81: saved.w81 || '', w82: saved.w82 || '' };
-  } catch {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
-
-  const audios = [0,1,2,3].map(i => document.getElementById('ade' + i));
   const speeds = [1, 1.15, 1.25, 0.85];
+  const states = {};
+  const gradedMap = {};
+  let activeExam = 1;
   let activeSpBtn = null;
 
-  function pauseOthers(keepIdx) {
-    audios.forEach((a, i) => { if (a && i !== keepIdx && !a.paused) a.pause(); });
+  function loadState(eid) {
+    let st = { pick: {}, w81: '', w82: '' };
+    try {
+      const saved = JSON.parse(localStorage.getItem(EXAMS[eid].key) || 'null');
+      if (saved && typeof saved === 'object') st = { pick: saved.pick || {}, w81: saved.w81 || '', w82: saved.w82 || '' };
+    } catch {}
+    states[eid] = st;
+    gradedMap[eid] = false;
+  }
+  const saveState = (eid) => { try { localStorage.setItem(EXAMS[eid].key, JSON.stringify(states[eid])); } catch {} };
+
+  function pauseAllAudio(exceptEl) {
+    document.querySelectorAll('audio').forEach(a => { if (a !== exceptEl && !a.paused) a.pause(); });
   }
 
-  audios.forEach((a, i) => {
-    if (!a) return;
-    a.addEventListener('play', () => pauseOthers(i));
+  document.querySelectorAll('audio').forEach(a => {
+    a.addEventListener('play', () => pauseAllAudio(a));
     a.addEventListener('pause', () => {
-      if (activeSpBtn && activeSpBtn.dataset.moc.startsWith(i + ':')) {
-        activeSpBtn.classList.remove('on');
+      if (activeSpBtn) {
+        const pane = activeSpBtn.closest('.exam-pane');
+        const idx = activeSpBtn.dataset.moc.split(':')[0];
+        if (pane && pane.querySelector(`audio[data-ade="${idx}"]`) === a) {
+          activeSpBtn.classList.remove('on');
+        }
       }
     });
   });
 
-  // Jump to question timestamp on speaker click
-  document.addEventListener('click', (e) => {
-    const sp = e.target.closest('button.sp[data-moc]');
-    if (sp) {
-      const moc = sp.dataset.moc;
-      const [idxStr] = moc.split(':');
-      const idx = Number(idxStr);
-      const a = audios[idx];
-      const t = MOC[moc];
-      if (!a || t === undefined) return;
-      if (activeSpBtn === sp && !a.paused) {
-        a.pause();
-        sp.classList.remove('on');
-        return;
-      }
-      if (activeSpBtn) activeSpBtn.classList.remove('on');
-      activeSpBtn = sp;
-      sp.classList.add('on');
-      pauseOthers(idx);
-      const seekAndPlay = () => {
-        try { a.currentTime = t; } catch {}
-        a.play().catch(() => {});
-      };
-      if (a.readyState >= 1) seekAndPlay();
-      else {
-        a.addEventListener('loadedmetadata', seekAndPlay, { once: true });
-        a.load();
-      }
-      return;
-    }
-
-    // Audio -5s / +5s seek
-    const sk = e.target.closest('[data-seek]');
-    if (sk) {
-      const [idxStr, deltaStr] = sk.dataset.seek.split(':');
-      const a = audios[Number(idxStr)];
-      if (a) a.currentTime = Math.max(0, Math.min(a.duration || 9999, (a.currentTime || 0) + Number(deltaStr)));
-      return;
-    }
-
-    // Audio speed toggle
-    const sd = e.target.closest('[data-spd]');
-    if (sd) {
-      const a = audios[Number(sd.dataset.spd)];
-      if (!a) return;
-      const cur = speeds.indexOf(a.playbackRate);
-      const next = speeds[(cur + 1) % speeds.length];
-      a.playbackRate = next;
-      sd.textContent = next + '×';
-      sd.classList.toggle('act', next !== 1);
-      return;
-    }
-
-    // Sticky nav scroll
-    const cuon = e.target.closest('[data-cuon]');
-    if (cuon) {
-      const target = document.getElementById(cuon.dataset.cuon);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-
-    // Choice button click (Q1..Q80)
-    const ch = e.target.closest('.cau[data-m] button[data-c]');
-    if (ch) {
-      const cau = ch.closest('.cau[data-m]');
-      const qn = Number(cau.dataset.m);
-      const letter = LETTERS[Number(ch.dataset.c)];
-      if (state.pick[qn] === letter) delete state.pick[qn];
-      else state.pick[qn] = letter;
-      save();
-      renderQuestion(cau);
-      updateBlank(qn);
-      updateSummary();
-      return;
-    }
-
-    // Toggle single question answer
-    const kt = e.target.closest('.cau[data-m] button[data-kt]');
-    if (kt) {
-      const cau = kt.closest('.cau[data-m]');
-      const ans = cau.querySelector('.ans');
-      if (!ans) return;
-      const show = ans.hidden;
-      ans.hidden = !show;
-      kt.textContent = show ? 'Ẩn đáp án' : 'Xem đáp án';
-      renderQuestion(cau);
-      return;
-    }
-
-    // Toggle transcript / sample essay
-    const mo = e.target.closest('button[data-mo]');
-    if (mo) {
-      const box = mo.nextElementSibling;
-      if (!box) return;
-      const show = box.hidden;
-      box.hidden = !show;
-      mo.textContent = (show ? 'Ẩn ' : 'Xem ') + mo.dataset.mo;
-      return;
-    }
-  });
-
-  function renderQuestion(cau) {
+  function renderQuestion(pane, eid, cau) {
     const qn = Number(cau.dataset.m);
-    const chosen = state.pick[qn];
-    const correct = ANS[qn];
+    const chosen = states[eid].pick[qn];
+    const correct = EXAMS[eid].ans[qn];
     const ans = cau.querySelector('.ans');
     const revealed = ans && !ans.hidden;
     cau.querySelectorAll('button[data-c]').forEach(btn => {
@@ -376,125 +454,226 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
     });
   }
 
-  function updateBlank(qn) {
+  function updateBlank(pane, eid, qn) {
     if (qn < 41 || qn > 60) return;
-    const blank = document.querySelector(`[data-o="${qn}"]`);
+    const blank = pane.querySelector(`[data-o="${qn}"]`);
     if (!blank) return;
-    const chosen = state.pick[qn];
+    const chosen = states[eid].pick[qn];
     if (!chosen) {
       blank.innerHTML = `<small>${qn}</small>`;
       blank.classList.remove('co');
       return;
     }
-    const cau = document.querySelector(`.cau[data-m="${qn}"]`);
+    const cau = pane.querySelector(`.cau[data-m="${qn}"]`);
     const btn = cau && cau.querySelector(`button[data-c="${LETTERS.indexOf(chosen)}"] span`);
     const txt = btn ? btn.textContent.trim() : chosen;
     blank.innerHTML = `<small>${qn}</small>${txt}`;
     blank.classList.add('co');
   }
 
-  let graded = false;
-  function updateSummary() {
+  function updateSummary(eid) {
+    const pane = document.querySelector(`.exam-pane[data-exam="${eid}"]`);
+    if (!pane) return;
+    const st = states[eid], ans = EXAMS[eid].ans;
     let lDone = 0, rDone = 0, lOk = 0, rOk = 0;
-    for (let i = 1; i <= 40; i++) {
-      if (state.pick[i]) { lDone++; if (state.pick[i] === ANS[i]) lOk++; }
-    }
-    for (let i = 41; i <= 80; i++) {
-      if (state.pick[i]) { rDone++; if (state.pick[i] === ANS[i]) rOk++; }
-    }
-    const tong = document.getElementById('tongde');
+    for (let i = 1; i <= 40; i++) if (st.pick[i]) { lDone++; if (st.pick[i] === ans[i]) lOk++; }
+    for (let i = 41; i <= 80; i++) if (st.pick[i]) { rDone++; if (st.pick[i] === ans[i]) rOk++; }
+    const tong = pane.querySelector('[data-role="tongde"]');
     if (tong) {
-      if (graded) {
-        tong.innerHTML = `<b>Kết quả:</b> 听力 <b class="ok">${lOk}/40</b> (đã làm ${lDone}/40) · 阅读 <b class="ok">${rOk}/40</b> (đã làm ${rDone}/40) · Tổng <b class="ok">${lOk + rOk}/80</b>`;
+      if (gradedMap[eid]) {
+        tong.innerHTML = `<b>Kết quả Đề ${eid}:</b> 听力 <b class="ok">${lOk}/40</b> (đã làm ${lDone}/40) · 阅读 <b class="ok">${rOk}/40</b> (đã làm ${rDone}/40) · Tổng <b class="ok">${lOk + rOk}/80</b>`;
       } else {
         tong.textContent = `听力 đã làm ${lDone}/40, 阅读 đã làm ${rDone}/40`;
       }
     }
-    const stat = document.getElementById('stat');
-    if (stat) {
-      stat.innerHTML = `<b>${lDone}</b>/40 nghe · <b>${rDone}</b>/40 đọc`;
+    if (eid === activeExam) {
+      const stat = document.getElementById('stat');
+      if (stat) stat.innerHTML = `Đề ${eid}: <b>${lDone}</b>/40 nghe · <b>${rDone}</b>/40 đọc`;
     }
   }
 
-  const chamBtn = document.getElementById('chamde');
-  const bangdap = document.getElementById('bangdap');
-  if (chamBtn) {
-    chamBtn.addEventListener('click', () => {
-      graded = !graded;
-      document.querySelectorAll('.cau[data-m]').forEach(cau => {
-        const ans = cau.querySelector('.ans');
-        const kt = cau.querySelector('button[data-kt]');
-        if (ans) ans.hidden = !graded;
-        if (kt) kt.textContent = graded ? 'Ẩn đáp án' : 'Xem đáp án';
-        renderQuestion(cau);
-      });
-      if (bangdap) bangdap.hidden = !graded;
-      chamBtn.textContent = graded ? 'Ẩn tất cả đáp án' : 'Chấm cả đề';
-      updateSummary();
-    });
-  }
-
-  const xoaBtn = document.getElementById('xoade');
-  if (xoaBtn) {
-    xoaBtn.addEventListener('click', () => {
-      if (!confirm('Xóa toàn bộ bài làm Đề 1 để làm lại từ đầu?')) return;
-      state = { pick: {}, w81: '', w82: '' };
-      graded = false;
-      save();
-      document.querySelectorAll('.cau[data-m]').forEach(cau => {
-        const ans = cau.querySelector('.ans');
-        const kt = cau.querySelector('button[data-kt]');
-        if (ans) ans.hidden = true;
-        if (kt) kt.textContent = 'Xem đáp án';
-        renderQuestion(cau);
-      });
-      for (let i = 41; i <= 60; i++) updateBlank(i);
-      if (bangdap) bangdap.hidden = true;
-      if (chamBtn) chamBtn.textContent = 'Chấm cả đề';
-      [81, 82].forEach(n => {
-        const ta = document.querySelector(`textarea[data-viet="${n}"]`);
-        if (ta) { ta.value = ''; renderGrid(n, ''); }
-      });
-      updateSummary();
-    });
-  }
-
-  // Writing grid paper live sync
-  function renderGrid(n, text) {
+  function renderGrid(pane, n, text) {
     const target = n === 81 ? 150 : 300;
     const chars = [];
-    const lines = text.split('\n');
-    lines.forEach((line, li) => {
-      if (li > 0 && chars.length % 20 !== 0) {
-        while (chars.length % 20 !== 0) chars.push('');
-      }
-      if (line.length > 0 && !/^\s/.test(line)) {
-        chars.push('', '');
-      }
+    text.split('\n').forEach((line, li) => {
+      if (li > 0 && chars.length % 20 !== 0) while (chars.length % 20 !== 0) chars.push('');
+      if (line.length > 0 && !/^\s/.test(line)) chars.push('', '');
       for (const ch of Array.from(line)) chars.push(ch);
     });
     const count = Array.from(text.replace(/\s+/g, '')).length;
-    const dem = document.getElementById('dem' + n);
-    if (dem) {
-      dem.textContent = `${count}/${target} chữ`;
-      dem.classList.toggle('dem-ok', count >= target);
-    }
-    const giay = document.getElementById('giay' + n);
-    if (!giay) return;
-    const cells = giay.querySelectorAll('i');
-    cells.forEach((cell, idx) => { cell.textContent = chars[idx] || ''; });
+    const dem = pane.querySelector(`[data-dem="${n}"]`);
+    if (dem) { dem.textContent = `${count}/${target} chữ`; dem.classList.toggle('dem-ok', count >= target); }
+    const giay = pane.querySelector(`[data-giay="${n}"]`);
+    if (giay) giay.querySelectorAll('i').forEach((cell, idx) => { cell.textContent = chars[idx] || ''; });
   }
 
-  [81, 82].forEach(n => {
-    const ta = document.querySelector(`textarea[data-viet="${n}"]`);
-    if (!ta) return;
-    ta.value = state['w' + n] || '';
-    renderGrid(n, ta.value);
-    ta.addEventListener('input', () => {
-      state['w' + n] = ta.value;
-      save();
-      renderGrid(n, ta.value);
+  function switchExam(eid) {
+    if (!EXAMS[eid]) return;
+    pauseAllAudio(null);
+    if (activeSpBtn) { activeSpBtn.classList.remove('on'); activeSpBtn = null; }
+    activeExam = eid;
+    try { localStorage.setItem('hsk6_active_exam', String(eid)); } catch {}
+    document.querySelectorAll('#chonde button[data-exam-btn]').forEach(b => {
+      b.setAttribute('aria-pressed', Number(b.dataset.examBtn) === eid ? 'true' : 'false');
     });
+    document.querySelectorAll('.exam-pane').forEach(p => {
+      p.hidden = Number(p.dataset.exam) !== eid;
+    });
+    updateSummary(eid);
+  }
+
+  document.addEventListener('click', (e) => {
+    const eb = e.target.closest('#chonde button[data-exam-btn]');
+    if (eb && !eb.disabled) { switchExam(Number(eb.dataset.examBtn)); return; }
+
+    const pane = e.target.closest('.exam-pane');
+    if (!pane) return;
+    const eid = Number(pane.dataset.exam);
+
+    const sp = e.target.closest('button.sp[data-moc]');
+    if (sp) {
+      const moc = sp.dataset.moc;
+      const idx = moc.split(':')[0];
+      const a = pane.querySelector(`audio[data-ade="${idx}"]`);
+      const t = EXAMS[eid].moc[moc];
+      if (!a || t === undefined) return;
+      if (activeSpBtn === sp && !a.paused) { a.pause(); sp.classList.remove('on'); return; }
+      if (activeSpBtn) activeSpBtn.classList.remove('on');
+      activeSpBtn = sp;
+      sp.classList.add('on');
+      pauseAllAudio(a);
+      const go = () => { try { a.currentTime = t; } catch {} a.play().catch(() => {}); };
+      if (a.readyState >= 1) go();
+      else { a.addEventListener('loadedmetadata', go, { once: true }); a.load(); }
+      return;
+    }
+
+    const sk = e.target.closest('[data-seek]');
+    if (sk) {
+      const [idx, d] = sk.dataset.seek.split(':');
+      const a = pane.querySelector(`audio[data-ade="${idx}"]`);
+      if (a) a.currentTime = Math.max(0, Math.min(a.duration || 9999, (a.currentTime || 0) + Number(d)));
+      return;
+    }
+
+    const sd = e.target.closest('[data-spd]');
+    if (sd) {
+      const a = pane.querySelector(`audio[data-ade="${sd.dataset.spd}"]`);
+      if (!a) return;
+      const next = speeds[(speeds.indexOf(a.playbackRate) + 1) % speeds.length];
+      a.playbackRate = next;
+      sd.textContent = next + '×';
+      sd.classList.toggle('act', next !== 1);
+      return;
+    }
+
+    const cuon = e.target.closest('[data-cuon]');
+    if (cuon) {
+      const t = pane.querySelector(`[data-sec="${cuon.dataset.cuon}"]`);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const ch = e.target.closest('.cau[data-m] button[data-c]');
+    if (ch) {
+      const cau = ch.closest('.cau[data-m]');
+      const qn = Number(cau.dataset.m);
+      const letter = LETTERS[Number(ch.dataset.c)];
+      if (states[eid].pick[qn] === letter) delete states[eid].pick[qn];
+      else states[eid].pick[qn] = letter;
+      saveState(eid);
+      renderQuestion(pane, eid, cau);
+      updateBlank(pane, eid, qn);
+      updateSummary(eid);
+      return;
+    }
+
+    const kt = e.target.closest('.cau[data-m] button[data-kt]');
+    if (kt) {
+      const cau = kt.closest('.cau[data-m]');
+      const ans = cau.querySelector('.ans');
+      if (!ans) return;
+      const show = ans.hidden;
+      ans.hidden = !show;
+      kt.textContent = show ? 'Ẩn đáp án' : 'Xem đáp án';
+      renderQuestion(pane, eid, cau);
+      return;
+    }
+
+    const mo = e.target.closest('button[data-mo]');
+    if (mo) {
+      const box = mo.nextElementSibling;
+      if (!box) return;
+      const show = box.hidden;
+      box.hidden = !show;
+      mo.textContent = (show ? 'Ẩn ' : 'Xem ') + mo.dataset.mo;
+      return;
+    }
+
+    const cham = e.target.closest('[data-role="chamde"]');
+    if (cham) {
+      gradedMap[eid] = !gradedMap[eid];
+      const g = gradedMap[eid];
+      pane.querySelectorAll('.cau[data-m]').forEach(cau => {
+        const ans = cau.querySelector('.ans');
+        const btn = cau.querySelector('button[data-kt]');
+        if (ans) ans.hidden = !g;
+        if (btn) btn.textContent = g ? 'Ẩn đáp án' : 'Xem đáp án';
+        renderQuestion(pane, eid, cau);
+      });
+      const bd = pane.querySelector('[data-role="bangdap"]');
+      if (bd) bd.hidden = !g;
+      cham.textContent = g ? 'Ẩn tất cả đáp án' : 'Chấm cả đề';
+      updateSummary(eid);
+      return;
+    }
+
+    const xoa = e.target.closest('[data-role="xoade"]');
+    if (xoa) {
+      if (!confirm(`Xóa toàn bộ bài làm Đề ${eid} để làm lại từ đầu?`)) return;
+      states[eid] = { pick: {}, w81: '', w82: '' };
+      gradedMap[eid] = false;
+      saveState(eid);
+      pane.querySelectorAll('.cau[data-m]').forEach(cau => {
+        const ans = cau.querySelector('.ans');
+        const btn = cau.querySelector('button[data-kt]');
+        if (ans) ans.hidden = true;
+        if (btn) btn.textContent = 'Xem đáp án';
+        renderQuestion(pane, eid, cau);
+      });
+      for (let i = 41; i <= 60; i++) updateBlank(pane, eid, i);
+      const bd = pane.querySelector('[data-role="bangdap"]');
+      if (bd) bd.hidden = true;
+      const cb = pane.querySelector('[data-role="chamde"]');
+      if (cb) cb.textContent = 'Chấm cả đề';
+      [81, 82].forEach(n => {
+        const ta = pane.querySelector(`textarea[data-viet="${n}"]`);
+        if (ta) { ta.value = ''; renderGrid(pane, n, ''); }
+      });
+      updateSummary(eid);
+      return;
+    }
+  });
+
+  // Init all exams
+  [1, 2].forEach(eid => {
+    loadState(eid);
+    const pane = document.querySelector(`.exam-pane[data-exam="${eid}"]`);
+    if (!pane) return;
+    pane.querySelectorAll('.cau[data-m]').forEach(cau => renderQuestion(pane, eid, cau));
+    for (let i = 41; i <= 60; i++) updateBlank(pane, eid, i);
+    [81, 82].forEach(n => {
+      const ta = pane.querySelector(`textarea[data-viet="${n}"]`);
+      if (!ta) return;
+      ta.value = states[eid]['w' + n] || '';
+      renderGrid(pane, n, ta.value);
+      ta.addEventListener('input', () => {
+        states[eid]['w' + n] = ta.value;
+        saveState(eid);
+        renderGrid(pane, n, ta.value);
+      });
+    });
+    updateSummary(eid);
   });
 
   // Theme toggle
@@ -502,23 +681,23 @@ a{color:var(--link)}#msg{font-size:14px;color:var(--mut)}
   if (tBtn) {
     const savedTheme = localStorage.getItem('hsk6_theme');
     if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-    const syncThemeLabel = () => {
-      const dark = document.documentElement.dataset.theme === 'dark';
-      tBtn.textContent = dark ? '☀ Sáng' : '☾ Tối';
-    };
-    syncThemeLabel();
+    const sync = () => { tBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ Sáng' : '☾ Tối'; };
+    sync();
     tBtn.addEventListener('click', () => {
-      const dark = document.documentElement.dataset.theme === 'dark';
-      document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('hsk6_theme', document.documentElement.dataset.theme); } catch {}
-      syncThemeLabel();
+      sync();
     });
   }
 
-  // Initial restore
-  document.querySelectorAll('.cau[data-m]').forEach(renderQuestion);
-  for (let i = 41; i <= 60; i++) updateBlank(i);
-  updateSummary();
+  // Restore last active exam (or URL hash #de-2)
+  let startExam = 1;
+  if (location.hash === '#de-2') startExam = 2;
+  else {
+    const saved = Number(localStorage.getItem('hsk6_active_exam'));
+    if (EXAMS[saved]) startExam = saved;
+  }
+  switchExam(startExam);
 })();
 </script>
 
